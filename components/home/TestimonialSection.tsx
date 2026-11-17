@@ -5,7 +5,7 @@ export default function TestimonialSection() {
     <section className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:grid-cols-2 sm:px-8 sm:py-20">
       <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
         <div className="relative h-56">
-          <Image src="/bg.png" alt="Client testimonial" fill className="object-cover" />
+          <Image src="/bg.jpg" alt="Client testimonial" fill className="object-cover" />
         </div>
         <div className="p-5">
           <p className="text-sm text-black/70">
