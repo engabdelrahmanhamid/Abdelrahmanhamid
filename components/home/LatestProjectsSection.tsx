@@ -10,8 +10,9 @@ import {
   useTransform,
 } from "framer-motion";
 import { useRef, useState, type ReactNode } from "react";
-import { FiArrowUpRight } from "react-icons/fi";
+import { FiArrowUpLeft, FiArrowUpRight } from "react-icons/fi";
 import Eyebrow from "@/components/ui/Eyebrow";
+import { format, type Dictionary, type Locale } from "@/lib/i18n";
 import { works, workFilters, type Work, type WorkGroup, type WorkSize } from "./worksData";
 
 const mobileHeight: Record<WorkSize, string> = {
@@ -28,7 +29,9 @@ const desktopHeight: Record<WorkSize, string> = {
   medium: "h-[380px]",
 };
 
-export default function LatestProjectsSection() {
+type WorkCopy = Dictionary["work"];
+
+export default function LatestProjectsSection({ copy, locale }: { copy: WorkCopy; locale: Locale }) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const reduceMotion = useReducedMotion();
   const [filter, setFilter] = useState<WorkGroup | "all">("all");
@@ -80,9 +83,9 @@ export default function LatestProjectsSection() {
         <motion.p
           aria-hidden="true"
           style={parallax ? { x: bgTextX } : undefined}
-          className="pointer-events-none absolute left-0 top-24 hidden whitespace-nowrap text-[15vw] font-black uppercase leading-none tracking-[-0.08em] text-black/[0.025] lg:block"
+          className="pointer-events-none absolute start-0 top-24 hidden whitespace-nowrap text-[15vw] font-black uppercase leading-none tracking-[-0.08em] text-black/[0.025] lg:block"
         >
-          Selected Work Selected Work Selected Work
+          {copy.backgroundText}
         </motion.p>
 
         <div className="relative z-10 mx-auto max-w-[1550px] px-4 sm:px-8">
@@ -91,46 +94,44 @@ export default function LatestProjectsSection() {
             className="mb-8 flex flex-col gap-5 sm:mb-10 lg:flex-row lg:items-end lg:justify-between"
           >
             <div>
-<Eyebrow className="mb-3">Selected Work</Eyebrow>
+              <Eyebrow className="mb-3">{copy.eyebrow}</Eyebrow>
 
               <h2
                 id="work-heading"
                 className="max-w-4xl text-[46px] font-black uppercase leading-[0.88] tracking-[-0.065em] text-black sm:text-7xl lg:text-[120px]"
               >
-                Latest Projects
+                {copy.title}
               </h2>
             </div>
 
             <p className="max-w-md text-sm leading-6 text-neutral-600 sm:text-base">
-              A visual collection of websites, stores, and digital experiences
-              built with clean layouts, strong direction, and smooth interaction.
+              {copy.intro}
             </p>
           </motion.div>
 
           {/* Filter tabs */}
           <div
             role="group"
-            aria-label="Filter projects by type"
+            aria-label={copy.filterAria}
             className="mb-12 flex flex-wrap gap-2 sm:mb-20"
           >
-            {workFilters.map((item) => {
-              const count =
-                item.value === "all" ? works.length : works.filter((w) => w.group === item.value).length;
-              const active = filter === item.value;
+            {workFilters.map((value) => {
+              const count = value === "all" ? works.length : works.filter((w) => w.group === value).length;
+              const active = filter === value;
 
               return (
                 <button
-                  key={item.value}
+                  key={value}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => setFilter(item.value)}
+                  onClick={() => setFilter(value)}
                   className={`rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] transition sm:text-sm ${
                     active
                       ? "border-black bg-black text-white"
                       : "border-black/15 bg-white text-black/70 hover:border-black/40 hover:text-black"
                   }`}
                 >
-                  {item.label}
+                  {copy.filters[value]}
                   <span className={`ms-2 ${active ? "text-white/60" : "text-black/40"}`}>{count}</span>
                 </button>
               );
@@ -146,7 +147,7 @@ export default function LatestProjectsSection() {
                 className={columnIndex === 1 ? "pt-28" : columnIndex === 2 ? "pt-10" : ""}
               >
                 {column.map(({ work, index }) => (
-                  <ProjectCard key={work.title} work={work} index={index} desktop />
+                  <ProjectCard key={work.image} work={work} index={index} copy={copy} locale={locale} desktop />
                 ))}
               </motion.div>
             ))}
@@ -156,7 +157,7 @@ export default function LatestProjectsSection() {
           <div key={`tablet-${filter}`} className="hidden columns-2 gap-6 sm:block lg:hidden">
             {visibleWorks.map((work, index) => (
               <motion.div
-                key={work.title}
+                key={work.image}
                 initial={{ opacity: 0, y: 80, scale: 0.94 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.25 }}
@@ -167,7 +168,7 @@ export default function LatestProjectsSection() {
                 }}
                 className="mb-6 break-inside-avoid"
               >
-                <ProjectCard work={work} index={index} />
+                <ProjectCard work={work} index={index} copy={copy} locale={locale} />
               </motion.div>
             ))}
           </div>
@@ -183,7 +184,7 @@ export default function LatestProjectsSection() {
 
               return (
                 <motion.div
-                  key={work.title}
+                  key={work.image}
                   style={parallax ? { x: isRight ? mobileRightX : mobileLeftX } : undefined}
                   initial={{ opacity: 0, scale: 0.92, y: 60 }}
                   whileInView={{ opacity: 1, scale: 1, y: 0 }}
@@ -195,7 +196,7 @@ export default function LatestProjectsSection() {
                   }}
                   className={isRight ? "mt-12" : ""}
                 >
-                  <MobileProjectCard work={work} index={index} />
+                  <MobileProjectCard work={work} index={index} copy={copy} locale={locale} />
                 </motion.div>
               );
             })}
@@ -206,17 +207,34 @@ export default function LatestProjectsSection() {
   );
 }
 
+type CardProps = { work: Work; index: number; copy: WorkCopy; locale: Locale };
+
+function cardText({ work, copy, locale }: Omit<CardProps, "index">) {
+  const title = work.title[locale];
+  const category = copy.categories[work.category];
+  return {
+    title,
+    category,
+    alt: format(copy.imageAlt, { title, category }),
+    linkAria: format(copy.linkAria, { title, category }),
+  };
+}
+
 /** Renders an external link when the project has a live URL, otherwise a plain block. */
-function CardShell({ work, className, children }: { work: Work; className: string; children: ReactNode }) {
-  if (work.url) {
+function CardShell({
+  url,
+  linkAria,
+  className,
+  children,
+}: {
+  url?: string;
+  linkAria: string;
+  className: string;
+  children: ReactNode;
+}) {
+  if (url) {
     return (
-      <a
-        href={work.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${work.title} — ${work.category} (opens live site in a new tab)`}
-        className={className}
-      >
+      <a href={url} target="_blank" rel="noopener noreferrer" aria-label={linkAria} className={className}>
         {children}
       </a>
     );
@@ -225,10 +243,14 @@ function CardShell({ work, className, children }: { work: Work; className: strin
   return <div className={className}>{children}</div>;
 }
 
-function ProjectCard({ work, index, desktop = false }: { work: Work; index: number; desktop?: boolean }) {
+function ProjectCard({ work, index, copy, locale, desktop = false }: CardProps & { desktop?: boolean }) {
+  const text = cardText({ work, copy, locale });
+  const Arrow = locale === "ar" ? FiArrowUpLeft : FiArrowUpRight;
+
   return (
     <CardShell
-      work={work}
+      url={work.url}
+      linkAria={text.linkAria}
       className="group mb-7 block overflow-hidden rounded-[30px] bg-white shadow-[0_18px_55px_rgba(0,0,0,0.08)]"
     >
       <motion.div
@@ -238,7 +260,7 @@ function ProjectCard({ work, index, desktop = false }: { work: Work; index: numb
       >
         <Image
           src={work.image}
-          alt={`${work.title} ${work.category.toLowerCase()} homepage`}
+          alt={text.alt}
           fill
           className="object-cover object-top transition duration-700 group-hover:scale-110 group-focus-visible:scale-110"
           sizes={desktop ? "33vw" : "50vw"}
@@ -246,24 +268,24 @@ function ProjectCard({ work, index, desktop = false }: { work: Work; index: numb
 
         <div className="absolute inset-0 bg-black/0 transition duration-500 group-hover:bg-black/25 group-focus-visible:bg-black/25" />
 
-        <div className="absolute left-5 top-5 rounded-full bg-white/80 px-4 py-2 text-xs font-bold text-black backdrop-blur-md">
+        <div className="absolute start-5 top-5 rounded-full bg-white/80 px-4 py-2 text-xs font-bold text-black backdrop-blur-md">
           {String(index + 1).padStart(2, "0")}
         </div>
 
-        <div className="absolute bottom-5 left-5 right-5 flex translate-y-6 items-end justify-between gap-3 rounded-3xl bg-white/90 p-5 opacity-0 backdrop-blur-md transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+        <div className="absolute inset-x-5 bottom-5 flex translate-y-6 items-end justify-between gap-3 rounded-3xl bg-white/90 p-5 opacity-0 backdrop-blur-md transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
           <div>
             <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.24em] text-accent-strong">
-              {work.category}
+              {text.category}
             </p>
 
             <h3 className="text-2xl font-black uppercase leading-[0.95] tracking-[-0.045em] text-black">
-              {work.title}
+              {text.title}
             </h3>
           </div>
 
           {work.url && (
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-black text-white">
-              <FiArrowUpRight size={18} aria-hidden="true" />
+              <Arrow size={18} aria-hidden="true" />
             </span>
           )}
         </div>
@@ -272,16 +294,20 @@ function ProjectCard({ work, index, desktop = false }: { work: Work; index: numb
   );
 }
 
-function MobileProjectCard({ work, index }: { work: Work; index: number }) {
+function MobileProjectCard({ work, index, copy, locale }: CardProps) {
+  const text = cardText({ work, copy, locale });
+  const Arrow = locale === "ar" ? FiArrowUpLeft : FiArrowUpRight;
+
   return (
     <CardShell
-      work={work}
+      url={work.url}
+      linkAria={text.linkAria}
       className="group block overflow-hidden rounded-2xl bg-white shadow-[0_14px_35px_rgba(0,0,0,0.1)]"
     >
       <motion.div whileTap={{ scale: 0.97 }} className={`relative overflow-hidden ${mobileHeight[work.size]}`}>
         <Image
           src={work.image}
-          alt={`${work.title} ${work.category.toLowerCase()} homepage`}
+          alt={text.alt}
           fill
           className="object-cover object-top transition duration-700 group-active:scale-105"
           sizes="50vw"
@@ -289,21 +315,21 @@ function MobileProjectCard({ work, index }: { work: Work; index: number }) {
 
         <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/35 via-45% to-transparent" />
 
-        <div className="absolute left-3 top-3 rounded-full bg-white/85 px-3 py-1 text-[10px] font-bold text-black backdrop-blur-md">
+        <div className="absolute start-3 top-3 rounded-full bg-white/85 px-3 py-1 text-[10px] font-bold text-black backdrop-blur-md">
           {String(index + 1).padStart(2, "0")}
         </div>
 
         {work.url && (
-          <span className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-white/85 text-black backdrop-blur-md">
-            <FiArrowUpRight size={13} aria-hidden="true" />
+          <span className="absolute end-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-white/85 text-black backdrop-blur-md">
+            <Arrow size={13} aria-hidden="true" />
           </span>
         )}
 
-        <div className="absolute bottom-3 left-3 right-3">
-          <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-accent">{work.category}</p>
+        <div className="absolute inset-x-3 bottom-3">
+          <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-accent">{text.category}</p>
 
           <h3 className="text-[16px] font-black uppercase leading-[0.9] tracking-[-0.04em] text-white">
-            {work.title}
+            {text.title}
           </h3>
         </div>
       </motion.div>

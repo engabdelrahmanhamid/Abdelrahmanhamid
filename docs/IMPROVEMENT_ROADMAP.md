@@ -140,6 +140,19 @@ Not done / notes: Lighthouse couldn't run here (downloading it was blocked by pe
 
 Still open: owner portrait (add to `/public` and set `siteConfig.about.photo`) and real testimonials.
 
+### Phase 4 results: Arabic version (completed 2026-11-17, branch `phase-4`)
+
+- **Routing:** English stays at `/` (no redirect, existing links and SEO kept) and Arabic is at `/ar`, via two route-group root layouts sharing `RootDocument`. Both pages are fully static with no proxy.
+- **Content:** every string moved into `lib/i18n/en.ts` / `ar.ts`; the `Dictionary` type forces Arabic to match English key for key. Project titles are bilingual in `worksData.ts`. The Arabic copy is a draft for owner review.
+- **RTL:** `<html lang="ar" dir="rtl">`. Positioning switched to logical classes (`start`/`end`). The project-card arrow mirrors. Letter-spacing is reset and heading line-height loosened for Arabic. Stat values use `<bdi>`.
+- **Language switch** in the navbar (both desktop and mobile).
+- **WhatsApp and email** messages are pre-filled in the visitor's language.
+- **SEO:** per-language title/description, canonical, `hreflang` (en, ar, x-default), `og:locale` + alternate, and a sitemap with language alternates. JSON-LD per language.
+- **Share image:** each language has its own Open Graph route. It stays English for both, because the image renderer can't join Arabic letters correctly.
+- **404:** bilingual branded page via `app/global-not-found.tsx` (experimental flag `globalNotFound`, the documented approach for apps with several root layouts).
+
+Note: the old Case-studies phase below is now optional (Phase 5).
+
 ## Phase 4 — Case studies *(≈4–5 days + content)*
 
 **Goal:** Deep, indexable proof of work.

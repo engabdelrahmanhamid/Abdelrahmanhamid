@@ -1,33 +1,9 @@
 import Eyebrow from "@/components/ui/Eyebrow";
+import type { Dictionary } from "@/lib/i18n";
 
-const steps = [
-  {
-    title: "Discover",
-    description:
-      "A short chat on WhatsApp or a call to understand your business, goals and timeline. You get a clear scope and a fixed quote.",
-  },
-  {
-    title: "Design",
-    description:
-      "Page structure and visual design that reflect your brand. You review the design and we refine it together before any code is written.",
-  },
-  {
-    title: "Build",
-    description:
-      "Responsive, fast, SEO-ready development, or full Salla / Zid store setup, with regular progress updates.",
-  },
-  {
-    title: "Launch",
-    description:
-      "Testing on every device, going live, and setting up analytics so you can see how your website performs.",
-  },
-  {
-    title: "Support",
-    description: "Ongoing maintenance, updates and improvements after launch, whenever you need them.",
-  },
-];
+export default function ProcessSection({ copy }: { copy: Dictionary["process"] }) {
+  const steps = copy.steps;
 
-export default function ProcessSection() {
   return (
     <section
       id="process"
@@ -35,12 +11,12 @@ export default function ProcessSection() {
       className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-8 sm:py-24 lg:grid-cols-2"
     >
       <div className="lg:sticky lg:top-[calc(var(--nav-h)+3rem)] lg:self-start">
-        <Eyebrow>How I Work</Eyebrow>
+        <Eyebrow>{copy.eyebrow}</Eyebrow>
         <h2 id="process-heading" className="mt-4 text-3xl font-black uppercase leading-tight sm:text-5xl">
-          A clear process from first chat to launch.
+          {copy.title}
         </h2>
         <p className="mt-5 max-w-md text-sm leading-7 text-black/70 sm:text-base">
-          Five simple steps, so you always know what&apos;s happening, what&apos;s next, and when your website goes live.
+          {copy.intro}
         </p>
       </div>
 

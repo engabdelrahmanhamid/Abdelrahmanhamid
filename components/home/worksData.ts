@@ -1,10 +1,13 @@
+import type { Dictionary, Locale } from "@/lib/i18n";
+
 export type WorkGroup = "company" | "store" | "saas" | "design";
 export type WorkSize = "large" | "wide" | "medium" | "tall";
+export type WorkCategory = keyof Dictionary["work"]["categories"];
 
 export type Work = {
-  title: string;
-  /** Label shown on the card, e.g. "Salla Store". */
-  category: string;
+  title: Record<Locale, string>;
+  /** Label key, translated via `dict.work.categories`. */
+  category: WorkCategory;
   /** Used by the filter tabs. */
   group: WorkGroup;
   image: string;
@@ -13,97 +16,92 @@ export type Work = {
   size: WorkSize;
 };
 
-export const workFilters: { value: WorkGroup | "all"; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "company", label: "Company" },
-  { value: "store", label: "Stores" },
-  { value: "saas", label: "SaaS" },
-  { value: "design", label: "Design" },
-];
+/** Filter tab order; labels come from `dict.work.filters`. */
+export const workFilters: (WorkGroup | "all")[] = ["all", "company", "store", "saas", "design"];
 
 // Order is interleaved so the "All" view mixes project types and card sizes.
 export const works: Work[] = [
   {
-    title: "Zawaya Aljazeera",
-    category: "Company Website",
+    title: { en: "Zawaya Aljazeera", ar: "زوايا الجزيرة" },
+    category: "company",
     group: "company",
     image: "/works/zawayalkhalijia_website.jpg",
     url: "https://www.zawayalkhalijia.com/",
     size: "large",
   },
   {
-    title: "Bin Taleb",
-    category: "Zid Store",
+    title: { en: "Bin Taleb", ar: "بن طالب" },
+    category: "zid",
     group: "store",
     image: "/works/bintaleb_website.jpg",
     url: "https://bintaleb.store/",
     size: "wide",
   },
   {
-    title: "Wejha",
-    category: "SaaS Platform",
+    title: { en: "Wejha", ar: "وجهة" },
+    category: "saas",
     group: "saas",
     image: "/works/wejha_website.jpg",
     url: "https://wejha-nine.vercel.app/",
     size: "medium",
   },
   {
-    title: "Bean to Roast",
-    category: "Salla Store",
+    title: { en: "Bean to Roast", ar: "بين تو روست" },
+    category: "salla",
     group: "store",
     image: "/works/b2r_website.jpg",
     url: "https://b2r.sa/ar",
     size: "tall",
   },
   {
-    title: "Rawaq Al-Hikma",
-    category: "Company Website",
+    title: { en: "Rawaq Al-Hikma", ar: "رواق الحكمة" },
+    category: "company",
     group: "company",
     image: "/works/rqlawyer_website.jpg",
     url: "https://rqlawyeer.com/",
     size: "medium",
   },
   {
-    title: "Derosa",
-    category: "Website Design",
+    title: { en: "Derosa", ar: "ديروزا" },
+    category: "design",
     group: "design",
     image: "/works/derosa_website.jpg",
     size: "wide",
   },
   {
-    title: "Eidaa Center",
-    category: "Salla Store",
+    title: { en: "Eidaa Center", ar: "مركز إضاءة" },
+    category: "salla",
     group: "store",
     image: "/works/eidaacenter_website.jpg",
     url: "https://eidaacenter.com/ar",
     size: "large",
   },
   {
-    title: "Altanfeethiah",
-    category: "Zid Store",
+    title: { en: "Altanfeethiah", ar: "التنفيذية" },
+    category: "zid",
     group: "store",
     image: "/works/altanfeethiah_website.jpg",
     url: "https://altanfeethiah.com/",
     size: "medium",
   },
   {
-    title: "Papilio",
-    category: "Salla Store",
+    title: { en: "Papilio", ar: "بابيليو" },
+    category: "salla",
     group: "store",
     image: "/works/papilio_website.jpg",
     url: "https://papiliotrading.com/ar",
     size: "tall",
   },
   {
-    title: "Digital Link",
-    category: "Website Design",
+    title: { en: "Digital Link", ar: "ديجيتال لينك" },
+    category: "design",
     group: "design",
     image: "/works/digital_website.jpg",
     size: "wide",
   },
   {
-    title: "Orchestra",
-    category: "Website Design",
+    title: { en: "Orchestra", ar: "أوركسترا" },
+    category: "design",
     group: "design",
     image: "/works/orchme_website.jpg",
     size: "medium",

@@ -64,6 +64,17 @@ body {
   }
 }
 
+/* Arabic (RTL). These rules are unlayered, so they override Tailwind's tracking/leading utilities. */
+[dir="rtl"] * {
+  /* Letter-spacing breaks the joins between Arabic letters. */
+  letter-spacing: normal;
+}
+
+[dir="rtl"] :is(h1, h2, h3) {
+  /* Arabic glyphs are taller than Latin caps; the tight English line-heights would clip them. */
+  line-height: 1.35;
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;

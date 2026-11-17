@@ -8,6 +8,10 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Needed for a styled 404 because the app has two root layouts (English and Arabic).
+    globalNotFound: true,
+  },
   async headers() {
     return [
       {

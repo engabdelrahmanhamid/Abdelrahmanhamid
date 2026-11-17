@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Eyebrow from "@/components/ui/Eyebrow";
+import { format, type Dictionary } from "@/lib/i18n";
 
 const clientLogos = [
   { name: "Salasa", image: "/logos/salasa.png" },
@@ -10,18 +11,18 @@ const clientLogos = [
   { name: "Orchestra", image: "/logos/orchestra.png" },
 ];
 
-export default function ClientLogosSection() {
+export default function ClientLogosSection({ copy }: { copy: Dictionary["clients"] }) {
   return (
     <section aria-labelledby="clients-heading" className="bg-white px-5 py-16 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 text-center">
-          <Eyebrow>Trusted By</Eyebrow>
+          <Eyebrow>{copy.eyebrow}</Eyebrow>
 
           <h2
             id="clients-heading"
             className="mt-3 text-4xl font-black uppercase leading-[0.9] tracking-[-0.05em] text-black sm:text-6xl"
           >
-            Brands I Worked With
+            {copy.title}
           </h2>
         </div>
 
@@ -34,7 +35,7 @@ export default function ClientLogosSection() {
               <div className="relative h-24 w-full">
                 <Image
                   src={logo.image}
-                  alt={`${logo.name} logo`}
+                  alt={format(copy.logoAlt, { name: logo.name })}
                   fill
                   className="object-contain transition duration-300 group-hover:scale-120"
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"

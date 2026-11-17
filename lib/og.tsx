@@ -1,13 +1,14 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { siteConfig } from "@/lib/siteConfig";
 
-export const alt = `${siteConfig.name} — ${siteConfig.role}`;
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const ogSize = { width: 1200, height: 630 };
 
-export default async function OpengraphImage() {
+/**
+ * Renders the 1200×630 share image. Used by app/(en)/opengraph-image.tsx and app/(ar)/ar/opengraph-image.tsx.
+ * The text stays English for both locales: the image renderer (Satori) doesn't shape Arabic letters correctly.
+ */
+export async function renderOgImage() {
   const [fontBlack, fontMedium, logo] = await Promise.all([
     readFile(join(process.cwd(), "assets/fonts/thmanyahserifdisplay-Black.otf")),
     readFile(join(process.cwd(), "assets/fonts/thmanyahserifdisplay-Medium.otf")),
@@ -29,6 +30,7 @@ export default async function OpengraphImage() {
           fontFamily: "Thmanyah",
         }}
       >
+        {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse (Satori) only supports <img> */}
         <img src={`data:image/png;base64,${logo}`} width={96} height={96} alt="" />
 
         <div style={{ display: "flex", flexDirection: "column" }}>
@@ -54,7 +56,7 @@ export default async function OpengraphImage() {
       </div>
     ),
     {
-      ...size,
+      ...ogSize,
       fonts: [
         { name: "Thmanyah", data: fontBlack, weight: 900, style: "normal" },
         { name: "Thmanyah", data: fontMedium, weight: 500, style: "normal" },

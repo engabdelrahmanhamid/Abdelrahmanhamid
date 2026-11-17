@@ -1,6 +1,6 @@
 /**
- * Single source of truth for personal details, contact channels and the public URL.
- * Used by the contact section, footer, metadata, sitemap, robots and JSON-LD.
+ * Personal details, contact channels and the public URL (language-independent).
+ * Translated text lives in lib/i18n/{en,ar}.ts.
  */
 
 function resolveSiteUrl() {
@@ -18,23 +18,10 @@ const email = "eng.abdelrahman.hamid@gmail.com";
 export const siteConfig = {
   name: "Abdelrahman Hamid",
   role: "Web Designer & Developer",
-  description:
-    "Web designer and developer in Saudi Arabia building business websites, Salla & Zid stores, UI/UX, landing pages, SEO and analytics setup.",
   url: resolveSiteUrl().replace(/\/$/, ""),
-  locale: "en_US",
   email,
-  mailto: `mailto:${email}?subject=${encodeURIComponent("New project inquiry")}`,
   whatsappNumber,
-  whatsapp: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    "Hi Abdelrahman, I'd like to discuss a new website project.",
-  )}`,
   about: {
-    firstName: "Abdelrahman",
-    city: "Jeddah",
-    serviceArea: "across Saudi Arabia",
-    education: "BSc in Computer Science",
-    yearsExperience: 4,
-    projectsDelivered: "30+",
     // TODO(owner): add a portrait to /public (e.g. "/about.jpg", ~1000×1250 px) to show it in the About section.
     photo: "" as string,
   },
@@ -44,3 +31,13 @@ export const siteConfig = {
     linkedin: "" as string,
   },
 } as const;
+
+/** WhatsApp chat link with a pre-filled message. */
+export function whatsappLink(message: string) {
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+/** mailto: link with a pre-filled subject. */
+export function mailtoLink(subject: string) {
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+}

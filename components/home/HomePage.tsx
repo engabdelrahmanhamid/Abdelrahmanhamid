@@ -1,0 +1,28 @@
+import { getDictionary, type Locale } from "@/lib/i18n";
+import AboutSection from "./AboutSection";
+import ClientLogosSection from "./ClientLogosSection";
+import ContactSection from "./ContactSection";
+import FaqSection from "./FaqSection";
+import HeroSection from "./HeroSection";
+import LatestProjectsSection from "./LatestProjectsSection";
+import ProcessSection from "./ProcessSection";
+import ScrollServicesSection from "./ScrollServicesSection";
+
+// Order: who → proof (logos, work) → what (services) → how (process) → about → objections (FAQ) → contact.
+export default function HomePage({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
+
+  return (
+    <main id="main" className="w-full bg-white text-black">
+      <HeroSection dict={dict} />
+      <ClientLogosSection copy={dict.clients} />
+      <LatestProjectsSection copy={dict.work} locale={locale} />
+      <ScrollServicesSection copy={dict.services} />
+      <ProcessSection copy={dict.process} />
+      <AboutSection dict={dict} />
+      {/* TestimonialSection stays hidden until real client quotes are available. */}
+      <FaqSection copy={dict.faq} />
+      <ContactSection dict={dict} />
+    </main>
+  );
+}

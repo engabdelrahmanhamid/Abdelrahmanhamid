@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Eyebrow from "@/components/ui/Eyebrow";
-import { scrollServices } from "./data";
+import type { Dictionary } from "@/lib/i18n";
 
-export default function ScrollServicesSection() {
+export default function ScrollServicesSection({ copy }: { copy: Dictionary["services"] }) {
+  const scrollServices = copy.items;
   const [activeIndex, setActiveIndex] = useState(0);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -43,7 +44,7 @@ export default function ScrollServicesSection() {
       {/* Top label */}
       <div className="sticky top-[var(--nav-h)] z-30 flex h-16 items-center justify-center bg-[#f8f8f8]/90 backdrop-blur-sm sm:h-20">
         <Eyebrow as="h2" id="services-heading">
-          Services
+          {copy.eyebrow}
         </Eyebrow>
       </div>
 
@@ -71,7 +72,7 @@ export default function ScrollServicesSection() {
                 }}
               >
                 <p className="text-[11px] font-black tracking-[0.28em] text-accent-strong sm:text-xs">
-                  {service.number}
+                  {String(index + 1).padStart(2, "0")}
                 </p>
 
                 <h3 className="mx-auto mt-3 max-w-[92vw] text-center text-[clamp(34px,12vw,68px)] font-black uppercase leading-[0.9] tracking-[-0.055em] text-black sm:max-w-[1100px] sm:text-[clamp(60px,8vw,120px)]">
@@ -92,7 +93,7 @@ export default function ScrollServicesSection() {
 
                 <p
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-1/2 top-1/2 -z-10 w-full -translate-x-1/2 -translate-y-1/2 text-center text-[clamp(54px,16vw,110px)] font-black uppercase leading-none tracking-[-0.07em] text-black/[0.035] sm:text-[clamp(90px,11vw,160px)]"
+                  className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 w-full -translate-y-1/2 text-center text-[clamp(54px,16vw,110px)] font-black uppercase leading-none tracking-[-0.07em] text-black/[0.035] sm:text-[clamp(90px,11vw,160px)]"
                   style={{
                     opacity: isActive ? 1 : 0,
                   }}
@@ -113,7 +114,7 @@ export default function ScrollServicesSection() {
 
             return (
               <span
-                key={service.number}
+                key={service.title}
                 className="h-1.5 rounded-full transition-all duration-300"
                 style={{
                   width: active ? 24 : 7,
