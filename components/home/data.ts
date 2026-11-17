@@ -1,5 +1,3 @@
-export const accentColor = "#ff6b00";
-
 export const scrollServices = [
   {
     number: "01",

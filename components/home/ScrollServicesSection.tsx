@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { accentColor, scrollServices } from "./data";
+import Eyebrow from "@/components/ui/Eyebrow";
+import { scrollServices } from "./data";
 
 export default function ScrollServicesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -41,12 +42,9 @@ export default function ScrollServicesSection() {
     >
       {/* Top label */}
       <div className="sticky top-[var(--nav-h)] z-30 flex h-16 items-center justify-center bg-[#f8f8f8]/90 backdrop-blur-sm sm:h-20">
-        <h2
-          id="services-heading"
-          className="text-[10px] font-bold uppercase tracking-[0.32em] text-accent-strong sm:text-xs"
-        >
+        <Eyebrow as="h2" id="services-heading">
           Services
-        </h2>
+        </Eyebrow>
       </div>
 
       {/* Services */}
@@ -119,7 +117,7 @@ export default function ScrollServicesSection() {
                 className="h-1.5 rounded-full transition-all duration-300"
                 style={{
                   width: active ? 24 : 7,
-                  backgroundColor: active ? accentColor : "rgba(0,0,0,0.18)",
+                  backgroundColor: active ? "var(--color-accent)" : "rgba(0,0,0,0.18)",
                 }}
               />
             );

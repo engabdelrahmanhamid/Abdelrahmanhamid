@@ -14,6 +14,8 @@
   --color-accent: #ff6b00;
   /* AA-compliant orange (≥4.5:1 on white and #f8f8f8) for small text on light backgrounds. */
   --color-accent-strong: #c84800;
+  /* Light orange for small text on dark backgrounds (10:1 on black). */
+  --color-accent-soft: #ff9a52;
   --font-sans: var(--font-thmanyah-serif-display);
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",

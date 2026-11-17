@@ -11,6 +11,7 @@ import {
 } from "framer-motion";
 import { useRef, useState, type ReactNode } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
+import Eyebrow from "@/components/ui/Eyebrow";
 import { works, workFilters, type Work, type WorkGroup, type WorkSize } from "./worksData";
 
 const mobileHeight: Record<WorkSize, string> = {
@@ -55,8 +56,8 @@ export default function LatestProjectsSection() {
   const colTwoY = useTransform(smoothProgress, [0, 1], [-80, 180]);
   const colThreeY = useTransform(smoothProgress, [0, 1], [160, -120]);
 
-  const mobileLeftX = useTransform(smoothProgress, [0, 1], ["-10%", "8%"]);
-  const mobileRightX = useTransform(smoothProgress, [0, 1], ["8%", "-10%"]);
+  const mobileLeftX = useTransform(smoothProgress, [0, 1], ["-4%", "3%"]);
+  const mobileRightX = useTransform(smoothProgress, [0, 1], ["3%", "-4%"]);
   const mobileY = useTransform(smoothProgress, [0, 1], [60, -80]);
 
   // Scroll-linked motion values aren't covered by MotionConfig, so they're switched off explicitly.
@@ -90,9 +91,7 @@ export default function LatestProjectsSection() {
             className="mb-8 flex flex-col gap-5 sm:mb-10 lg:flex-row lg:items-end lg:justify-between"
           >
             <div>
-              <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.32em] text-accent-strong">
-                Selected Work
-              </p>
+<Eyebrow className="mb-3">Selected Work</Eyebrow>
 
               <h2
                 id="work-heading"
@@ -288,7 +287,7 @@ function MobileProjectCard({ work, index }: { work: Work; index: number }) {
           sizes="50vw"
         />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 via-45% to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/35 via-45% to-transparent" />
 
         <div className="absolute left-3 top-3 rounded-full bg-white/85 px-3 py-1 text-[10px] font-bold text-black backdrop-blur-md">
           {String(index + 1).padStart(2, "0")}

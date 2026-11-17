@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import ButtonLink from "@/components/ui/ButtonLink";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -43,12 +44,9 @@ export default function NavBar() {
         </div>
 
         <div className="hidden lg:block">
-          <a
-            href="#contact"
-            className="rounded-full bg-white px-5 py-2 text-sm font-semibold text-black transition hover:-translate-y-0.5 hover:bg-white/85"
-          >
+          <ButtonLink href="#contact" size="sm">
             Let&apos;s Talk
-          </a>
+          </ButtonLink>
         </div>
 
         <button
@@ -76,13 +74,9 @@ export default function NavBar() {
                 {item.label}
               </Link>
             ))}
-            <a
-              href="#contact"
-              className="mt-2 inline-flex w-fit rounded-full bg-white px-5 py-2 text-sm font-semibold text-black"
-              onClick={() => setOpen(false)}
-            >
+            <ButtonLink href="#contact" size="sm" className="mt-2 w-fit" onClick={() => setOpen(false)}>
               Let&apos;s Talk
-            </a>
+            </ButtonLink>
           </div>
         </div>
       )}
