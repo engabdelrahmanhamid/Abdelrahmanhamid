@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import NavBar from "@/components/NavBar";
+import { siteConfig } from "@/lib/siteConfig";
 
 const thmanyahSerifDisplay = localFont({
   src: [
@@ -15,9 +16,79 @@ const thmanyahSerifDisplay = localFont({
   display: "swap",
 });
 
+const title = `${siteConfig.name} | ${siteConfig.role}`;
+
 export const metadata: Metadata = {
-  title: "Abdelrahman Hamid | Web Designer & Developer",
-  description: "Web designer and developer specializing in business websites, e-commerce stores, UI/UX, landing pages, SEO and digital analytics.",
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: title,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  keywords: [
+    "web designer",
+    "web developer",
+    "Saudi Arabia",
+    "business website",
+    "Salla store",
+    "Zid store",
+    "UI/UX design",
+    "landing page",
+    "SEO",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: siteConfig.name,
+    title,
+    description: siteConfig.description,
+    locale: siteConfig.locale,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: siteConfig.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#000000",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteConfig.url}/#person`,
+      name: siteConfig.name,
+      jobTitle: siteConfig.role,
+      url: siteConfig.url,
+      email: `mailto:${siteConfig.email}`,
+      sameAs: Object.values(siteConfig.socials).filter(Boolean),
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${siteConfig.url}/#service`,
+      name: `${siteConfig.name} — ${siteConfig.role}`,
+      description: siteConfig.description,
+      url: siteConfig.url,
+      image: `${siteConfig.url}/opengraph-image`,
+      telephone: `+${siteConfig.whatsappNumber}`,
+      areaServed: { "@type": "Country", name: "Saudi Arabia" },
+      founder: { "@id": `${siteConfig.url}/#person` },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -26,10 +97,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${thmanyahSerifDisplay.variable} h-full antialiased`}>
-      <body className="min-h-screen w-full overflow-x-hidden bg-white text-black">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${thmanyahSerifDisplay.variable} h-full antialiased`}
+    >
+      <body className="min-h-screen w-full bg-white text-black">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-2 focus:text-sm focus:font-semibold focus:text-black"
+        >
+          Skip to content
+        </a>
         <NavBar />
-        {children}</body>
+        {children}
+      </body>
     </html>
   );
 }
