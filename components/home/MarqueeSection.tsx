@@ -14,7 +14,7 @@ export default function MarqueeSection() {
     <section className="bg-white px-5 py-16 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 text-center">
-          <p className="text-[11px] font-bold uppercase tracking-[0.32em] text-orange-600">
+          <p className="text-[11px] font-bold uppercase tracking-[0.32em] text-accent-strong">
             Trusted By
           </p>
 

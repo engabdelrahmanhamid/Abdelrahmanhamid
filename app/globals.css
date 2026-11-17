@@ -3,36 +3,63 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  /* Height of the sticky NavBar (h-16 + 1px border). Used for sticky offsets and anchor scrolling. */
+  --nav-h: 65px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  /* Brand orange: large text, decoration, and text on dark backgrounds. */
+  --color-accent: #ff6b00;
+  /* AA-compliant orange (≥4.5:1 on white and #f8f8f8) for small text on light backgrounds. */
+  --color-accent-strong: #c84800;
   --font-sans: var(--font-thmanyah-serif-display);
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
 }
 
-html,
-body {
-  width: 100%;
-  min-width: 100%;
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
-  background: #ffffff;
+html {
+  /* `clip` (unlike `hidden`) doesn't create a scroll container, so `position: sticky` keeps working. */
+  overflow-x: clip;
+  scroll-padding-top: var(--nav-h);
 }
 
 body {
+  margin: 0;
   min-height: 100vh;
-  color: #171717;
+  overflow-x: clip;
+  background: var(--background);
+  color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @keyframes fade-up {
@@ -44,16 +71,6 @@ body {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
   }
 }
 
@@ -82,51 +99,4 @@ body {
 
 .float-soft {
   animation: float-soft 5s ease-in-out infinite;
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 18s linear infinite;
-  will-change: transform;
-}
-
-.marquee-viewport {
-  overflow: hidden;
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 28s linear infinite;
-  will-change: transform;
-}
-
-.marquee-viewport {
-  overflow: hidden;
-}
-
-
-
-
-
-
-
-
-.marquee-viewport:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-.marquee-viewport:hover .marquee-track {
-  animation-play-state: paused;
 }

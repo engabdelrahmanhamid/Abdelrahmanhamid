@@ -35,17 +35,18 @@ export default function ScrollServicesSection() {
 
   return (
     <section
-      id="services-scroll"
-      className="relative overflow-hidden bg-[#f8f8f8]"
+      id="services"
+      aria-labelledby="services-heading"
+      className="relative overflow-x-clip bg-[#f8f8f8]"
     >
       {/* Top label */}
-      <div className="sticky top-0 z-30 flex h-16 items-center justify-center bg-[#f8f8f8]/90 backdrop-blur-sm sm:h-20">
-        <p
-          className="text-[10px] font-bold uppercase tracking-[0.32em] sm:text-xs"
-          style={{ color: accentColor }}
+      <div className="sticky top-[var(--nav-h)] z-30 flex h-16 items-center justify-center bg-[#f8f8f8]/90 backdrop-blur-sm sm:h-20">
+        <h2
+          id="services-heading"
+          className="text-[10px] font-bold uppercase tracking-[0.32em] text-accent-strong sm:text-xs"
         >
           Services
-        </p>
+        </h2>
       </div>
 
       {/* Services */}
@@ -71,16 +72,13 @@ export default function ScrollServicesSection() {
                     : "translateY(34px) scale(0.96)",
                 }}
               >
-                <p
-                  className="text-[11px] font-black tracking-[0.28em] sm:text-xs"
-                  style={{ color: accentColor }}
-                >
+                <p className="text-[11px] font-black tracking-[0.28em] text-accent-strong sm:text-xs">
                   {service.number}
                 </p>
 
-                <h2 className="mx-auto mt-3 max-w-[92vw] text-center text-[clamp(34px,12vw,68px)] font-black uppercase leading-[0.9] tracking-[-0.055em] text-black sm:max-w-[1100px] sm:text-[clamp(60px,8vw,120px)]">
+                <h3 className="mx-auto mt-3 max-w-[92vw] text-center text-[clamp(34px,12vw,68px)] font-black uppercase leading-[0.9] tracking-[-0.055em] text-black sm:max-w-[1100px] sm:text-[clamp(60px,8vw,120px)]">
                   {service.title}
-                </h2>
+                </h3>
 
                 <p
                   className="mx-auto mt-4 max-w-[340px] text-center text-[14px] leading-6 text-neutral-600 transition-all duration-500 sm:mt-6 sm:max-w-2xl sm:text-base sm:leading-7"
@@ -95,6 +93,7 @@ export default function ScrollServicesSection() {
                 </p>
 
                 <p
+                  aria-hidden="true"
                   className="pointer-events-none absolute left-1/2 top-1/2 -z-10 w-full -translate-x-1/2 -translate-y-1/2 text-center text-[clamp(54px,16vw,110px)] font-black uppercase leading-none tracking-[-0.07em] text-black/[0.035] sm:text-[clamp(90px,11vw,160px)]"
                   style={{
                     opacity: isActive ? 1 : 0,
@@ -110,7 +109,7 @@ export default function ScrollServicesSection() {
 
       {/* Progress dots */}
       <div className="sticky bottom-6 z-30 flex justify-center pb-6">
-        <div className="flex items-center gap-2 rounded-full bg-white/70 px-4 py-2 backdrop-blur-md">
+        <div aria-hidden="true" className="flex items-center gap-2 rounded-full bg-white/70 px-4 py-2 backdrop-blur-md">
           {scrollServices.map((service, index) => {
             const active = activeIndex === index;
 
