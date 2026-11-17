@@ -95,6 +95,23 @@
 
 ---
 
+### Phase 2 results (completed 2026-11-17, branch `phase-2`)
+
+| Metric (headless Chrome, no cache) | Before | After |
+|---|---|---|
+| Initial page load, mobile | 750 KB | **556 KB** (−26%) |
+| Fonts downloaded | 513 KB (5 OTF, incl. unused Light) | **319 KB** (4 WOFF2) |
+| `public/` folder size | ~24 MB | **2.4 MB** |
+| Accent colour definitions | 5 different values | 3 tokens (`accent`, `accent-strong`, `accent-soft`) |
+| Button styles | 4 ad-hoc variants | 1 `ButtonLink` component (solid / outline, sm / md) |
+| CI | none | GitHub Actions: lint + typecheck + build |
+
+Done: design tokens · `ButtonLink` and `Eyebrow` components · `MarqueeSection` → `ClientLogosSection` · deleted `TrustedBySection`, `VisualBannerSection` and unused public files · screenshots and hero photo → JPEG (≤1600 px) · fonts → WOFF2 (Arabic glyphs kept for Phase 4), OTFs for the share image moved to non-public `assets/fonts/` · softened mobile parallax · project README · CI workflow.
+
+Found and fixed along the way: two client logos had swapped labels ("Salsala" pointed at the Digital Link logo, and "Digital Link" at the **Salasa** logo). Files are now named after their content, and the Salasa logo was cropped so it isn't tiny.
+
+Not done / notes: Lighthouse couldn't run here (downloading it was blocked by permissions), so run it on the Vercel preview. Rawaq's gold logo is faint on white; a darker or filled version would read better.
+
 ## Phase 3 — Content & conversion *(≈3–4 days, depends on your content)*
 
 **Goal:** The site sells *you*, not just services.
