@@ -6,10 +6,18 @@ type Size = "sm" | "md";
 const base =
   "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition duration-200 hover:-translate-y-0.5";
 
-// All current buttons sit on dark backgrounds (navbar, hero, contact banner).
-const variants: Record<Variant, string> = {
-  solid: "bg-white text-black hover:bg-white/90",
-  outline: "border border-white text-white hover:bg-white hover:text-black",
+type Surface = "dark" | "light";
+
+/** Styles keyed by the background the button sits on. */
+const variants: Record<Surface, Record<Variant, string>> = {
+  dark: {
+    solid: "bg-white text-black hover:bg-white/90",
+    outline: "border border-white text-white hover:bg-white hover:text-black",
+  },
+  light: {
+    solid: "bg-black text-white hover:bg-black/85",
+    outline: "border border-black text-black hover:bg-black hover:text-white",
+  },
 };
 
 const sizes: Record<Size, string> = {
@@ -20,6 +28,8 @@ const sizes: Record<Size, string> = {
 type ButtonLinkProps = Omit<ComponentProps<"a">, "children"> & {
   variant?: Variant;
   size?: Size;
+  /** Background the button sits on. Defaults to dark (navbar, hero, contact banner). */
+  surface?: Surface;
   /** Opens in a new tab with safe rel attributes. */
   external?: boolean;
   icon?: ReactNode;
@@ -29,6 +39,7 @@ type ButtonLinkProps = Omit<ComponentProps<"a">, "children"> & {
 export default function ButtonLink({
   variant = "solid",
   size = "md",
+  surface = "dark",
   external = false,
   icon,
   className = "",
@@ -39,7 +50,7 @@ export default function ButtonLink({
     <a
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       {...props}
-      className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`${base} ${variants[surface][variant]} ${sizes[size]} ${className}`}
     >
       {icon}
       {children}

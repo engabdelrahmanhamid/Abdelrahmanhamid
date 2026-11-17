@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import NavBar from "@/components/NavBar";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -116,6 +117,7 @@ export default function RootLayout({
         </a>
         <NavBar />
         {children}
+        <FloatingWhatsApp />
       </body>
     </html>
   );

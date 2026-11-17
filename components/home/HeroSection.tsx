@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { FaWhatsapp } from "react-icons/fa";
+import { siteConfig } from "@/lib/siteConfig";
 import ButtonLink from "@/components/ui/ButtonLink";
 import Eyebrow from "@/components/ui/Eyebrow";
 
@@ -19,7 +21,9 @@ export default function HeroSection() {
         I design modern websites and digital experiences for brands that want to look professional and convert better.
         </p>
         <div className="fade-up fade-delay-2 mt-8 flex flex-wrap justify-center gap-3">
-          <ButtonLink href="#contact">Start a Project</ButtonLink>
+          <ButtonLink href={siteConfig.whatsapp} external icon={<FaWhatsapp size={18} aria-hidden="true" />}>
+            Start a Project
+          </ButtonLink>
           <ButtonLink href="#work" variant="outline">
             View Work
           </ButtonLink>

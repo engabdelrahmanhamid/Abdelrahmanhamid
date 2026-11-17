@@ -28,6 +28,16 @@ export const siteConfig = {
   whatsapp: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     "Hi Abdelrahman, I'd like to discuss a new website project.",
   )}`,
+  about: {
+    firstName: "Abdelrahman",
+    city: "Jeddah",
+    serviceArea: "across Saudi Arabia",
+    education: "BSc in Computer Science",
+    yearsExperience: 4,
+    projectsDelivered: "30+",
+    // TODO(owner): add a portrait to /public (e.g. "/about.jpg", ~1000×1250 px) to show it in the About section.
+    photo: "" as string,
+  },
   socials: {
     instagram: "https://instagram.com/eng.d7mmy",
     // TODO(owner): add your LinkedIn profile URL to show the LinkedIn icon in the footer.

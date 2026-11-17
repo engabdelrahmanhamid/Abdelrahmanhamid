@@ -128,6 +128,18 @@ Not done / notes: Lighthouse couldn't run here (downloading it was blocked by pe
 
 ---
 
+### Phase 3 results (completed 2026-11-17, branch `phase-3`)
+
+- **About section** (`AboutSection.tsx`, replaces `IntroSection`): bio from owner input (Jeddah, 4 years in software, BSc Computer Science, 30+ projects, clients across Saudi Arabia), 4 stat cards, and WhatsApp + "See my work" CTAs. The photo slot shows the AH logo until `siteConfig.about.photo` is set; that placeholder is hidden on mobile.
+- **Process section** (`ProcessSection.tsx`, replaces `ApproachSection`): Discover → Design → Build → Launch → Support, with a sticky heading on desktop. Added "Process" to the nav.
+- **WhatsApp-first:** hero "Start a Project" opens WhatsApp. A floating WhatsApp button appears on every screen size.
+- **New page order:** Hero → Logos → Work → Services → Process → About → FAQ → Contact (proof before pitch).
+- **Shorter services reel:** each panel is 75vh on desktop (was 100vh) and 62svh on mobile (was 78svh).
+- `ButtonLink` gained `surface="light"` for buttons on light backgrounds.
+- Removed decorative floating shapes that overlapped text, and their unused CSS.
+
+Still open: owner portrait (add to `/public` and set `siteConfig.about.photo`) and real testimonials.
+
 ## Phase 4 — Case studies *(≈4–5 days + content)*
 
 **Goal:** Deep, indexable proof of work.

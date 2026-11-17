@@ -76,17 +76,6 @@ body {
   }
 }
 
-@keyframes float-soft {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
 .fade-up {
   animation: fade-up 0.7s ease-out both;
 }
@@ -97,8 +86,4 @@ body {
 
 .fade-delay-2 {
   animation-delay: 0.3s;
-}
-
-.float-soft {
-  animation: float-soft 5s ease-in-out infinite;
 }

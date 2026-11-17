@@ -59,7 +59,7 @@ export default function ScrollServicesSection() {
                 itemRefs.current[index] = el;
               }}
               data-index={index}
-              className="relative flex min-h-[78svh] items-center justify-center px-5 py-10 sm:min-h-screen sm:px-8"
+              className="relative flex min-h-[62svh] items-center justify-center px-5 py-10 sm:min-h-[75vh] sm:px-8"
             >
               <article
                 className="relative mx-auto w-full max-w-[980px] text-center transition-all duration-500 ease-out"
