@@ -7,6 +7,7 @@ import Section from "@/components/ui/Section";
 import SectionHeading, { Highlight } from "@/components/ui/SectionHeading";
 import { format, type Dictionary } from "@/lib/i18n";
 import { whatsappLink } from "@/lib/siteConfig";
+import { mobileCarousel } from "@/components/ui/mobileCarousel";
 
 type ServicesCopy = Dictionary["services"];
 type Service = ServicesCopy["items"][number];
@@ -53,13 +54,13 @@ export default function ServicesSection({
         Highlighted card spans 2 columns. Desktop (3 columns): 3 rows, with the "not sure?" card
         filling the last 2 columns. Tablet (2 columns): it pairs with the last service.
       */}
-      <ul className="mt-12 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+      <ul className={`mt-10 sm:mt-14 sm:grid sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 ${mobileCarousel.list}`}>
         {highlighted && <ServiceCard service={highlighted} copy={copy} highlighted />}
         {others.map((service) => (
           <ServiceCard key={service.id} service={service} copy={copy} />
         ))}
 
-        <Card as="li" tone="mist" className="flex flex-col justify-between gap-6 lg:col-span-2 lg:flex-row lg:items-center">
+        <Card as="li" tone="mist" className="hidden flex-col justify-between gap-6 sm:flex lg:col-span-2 lg:flex-row lg:items-center">
           <div>
             <h3 className="text-2xl font-black sm:text-3xl">{copy.help.title}</h3>
             <p className="mt-3 max-w-lg text-base leading-7 text-black/65">{copy.help.text}</p>
@@ -75,6 +76,23 @@ export default function ServicesSection({
           </ButtonLink>
         </Card>
       </ul>
+
+      {/* On phones the services swipe sideways, so the "not sure?" prompt sits below them. */}
+      <Card tone="mist" className="mt-4 flex flex-col gap-5 sm:hidden">
+        <div>
+          <h3 className="text-2xl font-black sm:text-3xl">{copy.help.title}</h3>
+          <p className="mt-3 max-w-lg text-base leading-7 text-black/65">{copy.help.text}</p>
+        </div>
+        <ButtonLink
+          href={whatsappLink(whatsappMessage)}
+          external
+          surface="light"
+          className="self-start"
+          icon={<FaWhatsapp size={18} aria-hidden="true" />}
+        >
+          {copy.help.cta}
+        </ButtonLink>
+      </Card>
     </Section>
   );
 }
@@ -94,7 +112,7 @@ function ServiceCard({
     <Card
       as="li"
       tone={highlighted ? "ink" : "paper"}
-      className={`flex flex-col ${highlighted ? "sm:col-span-2" : ""}`}
+      className={`flex flex-col ${mobileCarousel.item} ${highlighted ? "sm:col-span-2" : ""}`}
     >
       <div className={highlighted ? "lg:grid lg:grid-cols-2 lg:gap-10" : ""}>
         {/* Icon sits beside the title on phones and above it from `sm` up. */}
@@ -120,7 +138,7 @@ function ServiceCard({
         <div className={highlighted ? "lg:self-end" : ""}>
           <p
             className={`sr-only text-xs font-semibold uppercase tracking-wider sm:not-sr-only sm:mt-6 sm:block ${
-              highlighted ? "text-accent-soft" : "text-black/50"
+              highlighted ? "text-accent-soft" : "text-black/60"
             }`}
           >
             {copy.includedLabel}

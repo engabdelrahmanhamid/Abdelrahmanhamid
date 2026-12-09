@@ -88,7 +88,7 @@ Tokens are defined in `app/globals.css` and used as Tailwind utilities.
 | `mist` (`#f5f5f4`) | Alternate section background |
 | `line` (black 10%) | Borders and dividers |
 | `accent` (`#ff6b00`) | Brand orange: decoration, CTA buttons and bands (always with black text) |
-| `accent-strong` (`#c84800`) | Orange text on light backgrounds (WCAG AA) |
+| `accent-strong` (`#b84200`) | Orange text on light backgrounds (WCAG AA: ≥4.9:1 on white, mist and orange chips) |
 | `accent-soft` (`#ff9a52`) | Small orange text on dark backgrounds |
 
 **Type scale:** `text-display` (hero heading) and `text-heading` (section headings) are fluid sizes with their own line height and tracking.
@@ -99,6 +99,7 @@ Tokens are defined in `app/globals.css` and used as Tailwind utilities.
 - `Section`: container, gutters and vertical rhythm. Tones: `paper`, `mist`, `ink`, `accent`.
 - `SectionHeading` + `Highlight`: eyebrow, heading and intro, with an orange emphasis word.
 - `Card`, `Tag`, `ButtonLink` (variants `solid`, `outline`, `accent`) and `Eyebrow`.
+- `mobileCarousel`: class names that turn a list into a swipeable row on phones (CSS scroll-snap, no JS). Used by Featured projects and Services.
 
 ## Deployment
 

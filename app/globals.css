@@ -18,8 +18,8 @@
 
   /* Brand orange: decoration, large text on dark backgrounds, the CTA band. Use black text on it (7.6:1). */
   --color-accent: #ff6b00;
-  /* AA-compliant orange (≥4.5:1 on white and mist) for text on light backgrounds. */
-  --color-accent-strong: #c84800;
+  /* AA-compliant orange for text on light backgrounds: 5.5:1 on white, 5.0:1 on mist, 4.9:1 on accent/10 chips. */
+  --color-accent-strong: #b84200;
   /* Light orange for small text on dark backgrounds (10:1 on black). */
   --color-accent-soft: #ff9a52;
 

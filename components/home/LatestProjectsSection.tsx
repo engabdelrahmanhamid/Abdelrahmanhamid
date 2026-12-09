@@ -7,6 +7,7 @@ import { FiArrowUpLeft, FiArrowUpRight } from "react-icons/fi";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Tag from "@/components/ui/Tag";
+import { mobileCarousel } from "@/components/ui/mobileCarousel";
 import { format, type Dictionary, type Locale } from "@/lib/i18n";
 import { featuredWorks, otherWorks, workFilters, type FeaturedWork, type Work, type WorkGroup } from "./worksData";
 
@@ -30,11 +31,18 @@ export default function LatestProjectsSection({ copy, locale }: { copy: WorkCopy
         <SectionHeading id="work-heading" eyebrow={copy.eyebrow} title={copy.title} intro={copy.intro} />
 
         {/* Featured projects */}
-        <ol className="mt-14 space-y-8 sm:mt-16 lg:space-y-10">
+        {/* Swipeable row on phones, stacked from `sm` up. Fades in as one block so off-screen slides aren't left invisible. */}
+        <motion.ol
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease }}
+          className={`mt-10 sm:mt-16 sm:block sm:space-y-8 lg:space-y-10 ${mobileCarousel.list}`}
+        >
           {featuredWorks.map((work, index) => (
             <FeaturedCard key={work.image} work={work} index={index} copy={copy} locale={locale} Arrow={Arrow} />
           ))}
-        </ol>
+        </motion.ol>
 
         {/* More projects */}
         <div className="mt-20 sm:mt-24">
@@ -62,7 +70,7 @@ export default function LatestProjectsSection({ copy, locale }: { copy: WorkCopy
                     }`}
                   >
                     {copy.filters[value]}
-                    <span className={`ms-2 ${active ? "text-white/60" : "text-black/40"}`}>{count}</span>
+                    <span className={`ms-2 ${active ? "text-white/60" : "text-black/55"}`}>{count}</span>
                   </button>
                 );
               })}
@@ -128,22 +136,18 @@ function Screenshot({ src, alt, sizes }: { src: string; alt: string; sizes: stri
 
 function FeaturedCard({ work, index, copy, locale, Arrow }: CardProps & { work: FeaturedWork; index: number }) {
   const text = cardText(work, copy, locale);
-  // Alternate the image side on large screens for rhythm.
+  // Alternate the image side from tablet width up, for rhythm.
   const imageLast = index % 2 === 1;
 
   return (
-    <motion.li
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.6, ease }}
-      className="group grid items-center gap-6 rounded-3xl border border-line bg-white p-4 sm:p-6 lg:grid-cols-12 lg:gap-10"
+    <li
+      className={`group grid content-start items-center gap-6 rounded-3xl border border-line bg-white p-4 sm:p-6 md:grid-cols-12 md:gap-8 lg:gap-10 ${mobileCarousel.item}`}
     >
-      <div className={`lg:col-span-6 ${imageLast ? "lg:order-last" : ""}`}>
-        <Screenshot src={work.image} alt={text.alt} sizes="(min-width: 1024px) 45vw, 92vw" />
+      <div className={`md:col-span-6 ${imageLast ? "md:order-last" : ""}`}>
+        <Screenshot src={work.image} alt={text.alt} sizes="(min-width: 768px) 45vw, 92vw" />
       </div>
 
-      <div className="px-2 pb-2 sm:px-0 sm:pb-0 lg:col-span-6 lg:pe-6">
+      <div className="px-2 pb-2 sm:px-0 sm:pb-0 md:col-span-6 md:pe-4 lg:pe-6">
         <Tag tone="accent">{text.category}</Tag>
         <h3 className="mt-4 text-3xl font-black sm:text-4xl">{text.title}</h3>
         <p className="mt-4 text-base leading-7 text-black/65">{work.summary[locale]}</p>
@@ -160,7 +164,7 @@ function FeaturedCard({ work, index, copy, locale, Arrow }: CardProps & { work: 
           </a>
         )}
       </div>
-    </motion.li>
+    </li>
   );
 }
 

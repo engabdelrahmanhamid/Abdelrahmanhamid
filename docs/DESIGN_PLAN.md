@@ -1,6 +1,6 @@
 # Design Plan: Website Redesign
 
-**Status:** approved. D1–D5 done (see results at the end). D6 (QA) is next.
+**Status:** approved. D1–D6 done (see results at the end). Ready to merge into `main` once the owner approves.
 **Scope:** the visual design and page structure of `/` and `/ar`. The stack, the content model (`lib/i18n`, `worksData.ts`, `siteConfig.ts`), SEO and the WhatsApp-first contact flow all stay as they are.
 **Goal:** more client leads. The page should show quickly who you build for, prove it with real work, and keep WhatsApp one tap away.
 
@@ -450,3 +450,54 @@ Each phase gets its own branch off `main`, with before/after screenshots in both
   - every nav/footer anchor (`home`, `work`, `services`, `process`, `about`, `faq`, `contact`) exists exactly once
   - the footer sits outside `<main>`
   - unknown URLs still return a styled 404
+
+### D6: QA and polish (branch `design-d6`)
+
+**Fixes from QA**
+- **Shorter phone layout:**
+  - Below 640 px, Featured projects and Services became swipeable rows (`components/ui/mobileCarousel.ts`: CSS scroll-snap, no JS, works in RTL). The next card peeks in as a swipe hint.
+  - The "Not sure which service?" card sits under the services row on phones.
+  - The featured list fades in as one block, so off-screen slides are never left invisible.
+- **Tablet:** featured projects use the side-by-side image/text layout from 768 px (was 1024 px).
+- **Contrast:**
+  - `accent-strong` changed from `#c84800` to **`#b84200`**. The old value was 4.3–4.4:1 on mist and on orange chips; the new one is ≥ 4.9:1 everywhere.
+  - Filter counts changed from `black/40` to `black/55`.
+  - The "What's included" label changed from `black/50` to `black/60`.
+- **Sideways scrolling bug** (introduced by the carousels and caught here): the visually hidden `sr-only` labels are `position: absolute`. With no positioned ancestor inside the scroll row, they escaped its clipping and made the whole page 1 609 px wide on phones. Fixed by making the carousel list `relative`.
+
+**Automated checks** (headless Chrome, production build, EN + AR)
+
+| Check | Widths | Result |
+|---|---|---|
+| Horizontal overflow / sideways scroll | 360, 390, 768, 1024, 1440 | none |
+| Text contrast (WCAG AA, every text node against its real background) | all 5 | 0 failures |
+| Markup: one `h1`, no heading skips, unique ids, valid `aria-labelledby`, alt on every image, named links/buttons, `rel=noopener` on new tabs, `lang`/`dir` | all 5 | pass |
+| Landmarks: 1 `main`, header `nav` + footer `nav`, footer outside `main` | all 5 | pass |
+| Keyboard: Tab through the page, every stop has a focus outline and scrolls into view | 1440 EN, 390 AR | 56 / 50 stops, all pass |
+| `prefers-reduced-motion: reduce` | 390 | no running animations, nothing left invisible (only the logos' intentional 70% opacity) |
+
+**Final page heights**
+
+| Width | Before the redesign | After D6 (EN / AR) |
+|---|---|---|
+| 1440 (desktop) | 11 074 | **8 897 / 8 721** |
+| 1024 | n/a | 8 620 / 8 104 |
+| 768 (tablet) | n/a | 10 683 / 10 474 |
+| 390 (phone) | 10 276 | **9 086 / 8 496** |
+| 360 | n/a | 9 410 / 8 651 |
+
+**Page weight** (mobile, no cache)
+- English: **562 KB** (556 KB before the redesign).
+- Arabic: 634 KB, because the Arabic text-font files load on demand.
+- CLS 0 on both.
+
+**Still to check after deploying** (can't be done locally)
+- Lighthouse on the Vercel URL
+- a real iPhone (Safari) and Android phone, especially the swipe rows and the RTL layout
+- WhatsApp and LinkedIn link previews
+
+**Owner inputs still open**
+- portrait photo and LinkedIn URL
+- typical reply time (for the CTA band)
+- review of the Arabic copy, project summaries and service bullets
+- real testimonials
