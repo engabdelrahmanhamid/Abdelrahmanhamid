@@ -47,7 +47,7 @@ export const en = {
     trust: [
       { value: "30+", label: "Projects delivered" },
       { value: "4+", label: "Years of experience" },
-      { value: "BSc", label: "Computer Science" },
+      { value: "1:1", label: "You work directly with me" },
     ],
   },
   clients: {
@@ -59,7 +59,7 @@ export const en = {
     eyebrow: "Selected Work",
     title: "Latest Projects",
     intro:
-      "Company websites, Salla and Zid stores and SaaS products for businesses across Saudi Arabia. Live projects open in a new tab.",
+      "Company websites, Salla and Zid stores and SaaS products built for businesses across Saudi Arabia.",
     filterAria: "Filter projects by type",
     filters: {
       all: "All",
@@ -108,19 +108,19 @@ export const en = {
       {
         id: "uiux",
         title: "UI/UX Design",
-        description: "Clean and user-friendly interfaces designed to improve the customer journey and make your product easier to use.",
+        description: "Clear, easy-to-use interfaces that smooth the customer journey in your app or platform.",
         included: ["User journeys and wireframes", "Polished interface designs", "Clickable prototypes for review"],
       },
       {
         id: "landing",
         title: "Landing Page Design",
-        description: "High-converting landing pages for campaigns, offers, services, and product launches.",
+        description: "Focused landing pages that turn ad clicks into enquiries, for campaigns, offers and product launches.",
         included: ["Campaign-focused page structure", "Clear calls to action and WhatsApp", "Tracking for ads and conversions"],
       },
       {
         id: "seo",
         title: "SEO & Analytics Setup",
-        description: "Basic SEO structure, Google Analytics, tracking tools, and performance-ready setup.",
+        description: "SEO structure, Google Analytics and tracking set up properly, so customers can find you and you can see what works.",
         included: ["On-page SEO structure and metadata", "Google Analytics and Search Console", "Event and conversion tracking"],
       },
       {
@@ -165,13 +165,13 @@ export const en = {
   about: {
     eyebrow: "About Me",
     greeting: "Hi, I'm Abdelrahman.",
-    bio: "I'm a web designer and developer based in Jeddah, with 4 years of experience in the software industry and a BSc in Computer Science. I've delivered 30+ projects for businesses across Saudi Arabia: company websites, Salla and Zid stores, and SaaS products.",
+    bio: "I'm a web designer and developer based in Jeddah, with 4+ years of experience in software and a degree in Computer Science. I've delivered 30+ projects for businesses across Saudi Arabia: company websites, Salla and Zid stores, and SaaS products.",
     mission:
       "Your website should tell your story and help you grow. I combine clean design, solid engineering and SEO-friendly structure, so your site looks premium, loads fast, and turns visitors into customers.",
     stats: [
       { value: "4+", label: "Years in the software industry" },
       { value: "30+", label: "Projects delivered" },
-      { value: "BSc", label: "Computer Science degree" },
+      { value: "1:1", label: "You deal with me directly, from first chat to launch" },
       { value: "KSA", label: "Based in Jeddah, working across Saudi Arabia" },
     ],
     location: "Jeddah · Saudi Arabia",
@@ -186,6 +186,11 @@ export const en = {
     cta: "Ask on WhatsApp",
     items: [
       {
+        question: "How much does a website cost?",
+        answer:
+          "Every project is different, so pricing is based on what you actually need. After a short chat on WhatsApp or email, I send a clear quote with the exact deliverables — no hidden costs.",
+      },
+      {
         question: "How long does it take to launch my website?",
         answer:
           "It depends on the scope. A landing page usually takes 1–2 weeks, a company website 2–4 weeks, and a Salla or Zid store 1–3 weeks depending on the number of products and customizations. You get a clear timeline before we start.",
@@ -194,11 +199,6 @@ export const en = {
         question: "Do you build Salla and Zid stores?",
         answer:
           "Yes. I handle the full setup: theme customization, store pages, categories, payment and shipping settings, and launch preparation — so your store looks professional and is ready to sell from day one.",
-      },
-      {
-        question: "How much does a website cost?",
-        answer:
-          "Every project is different, so pricing is based on what you actually need. After a short chat on WhatsApp or email, I send a clear quote with the exact deliverables — no hidden costs.",
       },
       {
         question: "Can you build bilingual Arabic and English websites?",
@@ -214,6 +214,11 @@ export const en = {
         question: "What do you need from me to get started?",
         answer:
           "Your logo and brand assets, the content you have (text, photos, products), and a few websites you like for reference. If you don't have everything ready, I can guide you through it.",
+      },
+      {
+        question: "Do you work with clients outside Jeddah?",
+        answer:
+          "Yes. I work with businesses all over Saudi Arabia. Everything runs smoothly online over WhatsApp, calls and email, from the first chat to launch.",
       },
       {
         question: "Do you offer support after launch?",
