@@ -32,16 +32,26 @@ export const en = {
     skipToContent: "Skip to content",
   },
   hero: {
-    eyebrow: "Creative Web Design & Development",
-    name: "Abdelrahman Hamid",
+    eyebrow: "Abdelrahman Hamid · Web Designer & Developer in Jeddah",
+    // The highlight is shown in orange.
+    title: {
+      before: "Websites and ",
+      highlight: "Salla & Zid",
+      after: " stores that win customers in Saudi Arabia.",
+    },
     tagline:
-      "I design modern websites and digital experiences for brands that want to look professional and convert better.",
+      "I design and build fast, bilingual websites and online stores for Saudi businesses, from the first chat on WhatsApp to launch day.",
     primaryCta: "Start a Project",
     secondaryCta: "View Work",
+    trustAria: "Highlights",
+    trust: [
+      { value: "30+", label: "Projects delivered" },
+      { value: "4+", label: "Years of experience" },
+      { value: "BSc", label: "Computer Science" },
+    ],
   },
   clients: {
-    eyebrow: "Trusted By",
-    title: "Brands I Worked With",
+    title: "Trusted by businesses across Saudi Arabia",
     logoAlt: "{name} logo",
   },
   work: {
@@ -76,9 +86,9 @@ export const en = {
         description: "Professional websites that present your company clearly and build trust with your audience.",
       },
       {
-        title: "Salla Store Setup",
+        title: "Salla & Zid Store Setup",
         description:
-          "Complete setup and customization for Salla stores, including layout, pages, payment, shipping, and launch preparation.",
+          "Complete setup and customization for Salla and Zid stores, including layout, pages, payment, shipping, and launch preparation.",
       },
       {
         title: "UI/UX Design",

@@ -1,6 +1,6 @@
 # Design Plan: Website Redesign
 
-**Status:** approved. D1 done (see results at the end).
+**Status:** approved. D1 and D2 done (see results at the end).
 **Scope:** the visual design and page structure of `/` and `/ar`. The stack, the content model (`lib/i18n`, `worksData.ts`, `siteConfig.ts`), SEO and the WhatsApp-first contact flow all stay as they are.
 **Goal:** more client leads. The page should show quickly who you build for, prove it with real work, and keep WhatsApp one tap away.
 
@@ -265,7 +265,7 @@ Each phase gets its own branch off `main`, with before/after screenshots in both
 **Before D1:**
 1. ~~**Approve the direction**~~ (approved): "Editorial studio" refresh with an orange CTA band and a project-collage hero.
 2. ~~**Text font**~~: decided, IBM Plex Sans Arabic.
-3. **Rename the service** "Salla Store Setup" → "Salla & Zid Store Setup"?
+3. ~~**Rename the service**~~: done in D2, "Salla & Zid Store Setup" / "إنشاء متاجر سلة وزد".
 
 **During the work:**
 
@@ -306,3 +306,37 @@ Each phase gets its own branch off `main`, with before/after screenshots in both
   - screenshots at 1440 px and 390 px in EN and AR
   - the navbar is transparent at the top and solid when scrolled, and is still 65 px tall
   - `p` renders in Plex and `h1` in Thmanyah
+
+### D2: Hero and client logos (branch `design-d2`)
+
+- **Hero** (`HeroSection.tsx`):
+  - Dark `ink` background with a soft orange glow; the back-of-head photo is gone from the hero.
+  - Text side:
+    - label "Abdelrahman Hamid · Web Designer & Developer in Jeddah"
+    - h1 "Websites and **Salla & Zid** stores that win customers in Saudi Arabia." with the platforms in orange
+    - a new tagline
+    - orange WhatsApp CTA + "View Work"
+    - trust row: 30+ projects · 4+ years · BSc
+  - Visual side: a collage of 3 real project screenshots (Zawaya, Bin Taleb, Wejha) in browser frames.
+    - The images come from `worksData.ts` and use the same alt text as the gallery.
+    - Positions use logical properties, so the collage mirrors in Arabic.
+    - Only the first image is `priority`.
+  - Layout: on desktop it fills the screen (capped at 980 px tall); on mobile and tablet it stacks, text first.
+- **Copy (EN + AR):**
+  - New hero keys: `title.before`, `title.highlight`, `title.after`, `trust`, `trustAria`. The old `hero.name` and `clients.eyebrow` keys were removed.
+  - The Arabic is a draft for owner review.
+- **Service rename:** "Salla Store Setup" → "Salla & Zid Store Setup" / "إنشاء متاجر سلة وزد", and the descriptions now mention Zid.
+- **Client logos** (`ClientLogosSection.tsx`):
+  - Compact strip under a small heading, "Trusted by businesses across Saudi Arabia" (in Arabic: "شركات وعلامات تجارية وثقت بي في أنحاء المملكة"). No cards.
+  - The logo PNGs were trimmed to their content (they had large transparent margins).
+  - Each logo's height is calculated so all logos have about the same visual area, capped at 56 px.
+  - Logos show as 70% black silhouettes, which keeps the pale Rawaq logo visible, and turn full colour on hover.
+  - Layout: 6 in a row on desktop, 3 × 2 on mobile.
+- **Type scale:** `text-display` was tuned for a half-width hero column to `clamp(2.5rem, 4.5vw, 4.25rem)` with line-height 1.05.
+- **Measured** (mobile, no cache, local production build):
+  - English: 555 KB transferred (556 KB before D1/D2).
+  - Arabic: 601 KB, because it also loads the Arabic subset of the text font.
+  - CLS 0 on both.
+- **Checked:**
+  - lint, `tsc` and the build all pass
+  - screenshots at 1440, 820 and 390 px in EN and AR

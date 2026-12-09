@@ -1,46 +1,47 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
-import Eyebrow from "@/components/ui/Eyebrow";
 import { format, type Dictionary } from "@/lib/i18n";
 
+// Logo files are trimmed to their content; width/height are the files' pixel sizes.
 const clientLogos = [
-  { name: "Salasa", image: "/logos/salasa.png" },
-  { name: "Derosa", image: "/logos/derosa.png" },
-  { name: "Rawaq Al-Hikma", image: "/logos/rawaq.png" },
-  { name: "Altanfeethiah", image: "/logos/altanfeethiah.png" },
-  { name: "Digital Link", image: "/logos/digital-link.png" },
-  { name: "Orchestra", image: "/logos/orchestra.png" },
+  { name: "Salasa", image: "/logos/salasa.png", width: 228, height: 75 },
+  { name: "Derosa", image: "/logos/derosa.png", width: 648, height: 107 },
+  { name: "Rawaq Al-Hikma", image: "/logos/rawaq.png", width: 237, height: 258 },
+  { name: "Altanfeethiah", image: "/logos/altanfeethiah.png", width: 648, height: 218 },
+  { name: "Digital Link", image: "/logos/digital-link.png", width: 533, height: 248 },
+  { name: "Orchestra", image: "/logos/orchestra.png", width: 647, height: 130 },
 ];
 
+/**
+ * Display height (px) that gives every logo roughly the same visual area, so wide wordmarks
+ * and square marks look balanced. Capped so square logos don't tower over the row.
+ */
+const LOGO_AREA = 5000;
+const MAX_HEIGHT = 56;
+const logoHeight = (width: number, height: number) =>
+  Math.round(Math.min(MAX_HEIGHT, Math.sqrt(LOGO_AREA / (width / height))));
+
+/** Compact logo strip. Logos are shown as uniform black silhouettes and turn full colour on hover. */
 export default function ClientLogosSection({ copy }: { copy: Dictionary["clients"] }) {
   return (
-    <section aria-labelledby="clients-heading" className="bg-white px-5 py-16 sm:px-8 sm:py-24">
+    <section aria-labelledby="clients-heading" className="border-b border-line bg-white px-5 py-12 sm:px-8 sm:py-16">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-12 text-center">
-          <Eyebrow>{copy.eyebrow}</Eyebrow>
+        <h2 id="clients-heading" className="text-center font-sans text-sm font-semibold text-black/60 sm:text-base">
+          {copy.title}
+        </h2>
 
-          <h2
-            id="clients-heading"
-            className="mt-3 text-4xl font-black uppercase leading-[0.9] tracking-[-0.05em] text-black sm:text-6xl"
-          >
-            {copy.title}
-          </h2>
-        </div>
-
-        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <ul className="mt-8 grid grid-cols-3 items-center gap-x-6 gap-y-8 sm:mt-10 sm:grid-cols-6 sm:gap-x-10">
           {clientLogos.map((logo) => (
-            <li
-              key={logo.name}
-              className="group flex h-36 items-center justify-center rounded-3xl border border-black/10 bg-white px-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
-            >
-              <div className="relative h-24 w-full">
-                <Image
-                  src={logo.image}
-                  alt={format(copy.logoAlt, { name: logo.name })}
-                  fill
-                  className="object-contain transition duration-300 group-hover:scale-120"
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
-                />
-              </div>
+            <li key={logo.name} className="flex h-14 items-center justify-center sm:h-16">
+              <Image
+                src={logo.image}
+                alt={format(copy.logoAlt, { name: logo.name })}
+                width={logo.width}
+                height={logo.height}
+                sizes="180px"
+                style={{ "--logo-h": `${logoHeight(logo.width, logo.height)}px` } as CSSProperties}
+                className="h-[calc(var(--logo-h)*0.8)] w-auto max-w-full object-contain opacity-70 brightness-0 transition duration-300 hover:opacity-100 hover:brightness-100 sm:h-(--logo-h)"
+              />
             </li>
           ))}
         </ul>

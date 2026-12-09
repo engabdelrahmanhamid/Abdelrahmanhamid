@@ -31,8 +31,8 @@
     "Courier New", monospace;
 
   /* Fluid type scale for headings: `text-display` (hero h1) and `text-heading` (section h2). */
-  --text-display: clamp(2.75rem, 6vw, 5.5rem);
-  --text-display--line-height: 1;
+  --text-display: clamp(2.5rem, 4.5vw, 4.25rem);
+  --text-display--line-height: 1.05;
   --text-display--letter-spacing: -0.02em;
   --text-heading: clamp(2rem, 4vw, 3.5rem);
   --text-heading--line-height: 1.05;

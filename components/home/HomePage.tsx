@@ -14,7 +14,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
 
   return (
     <main id="main" className="w-full bg-white text-black">
-      <HeroSection dict={dict} />
+      <HeroSection dict={dict} locale={locale} />
       <ClientLogosSection copy={dict.clients} />
       <LatestProjectsSection copy={dict.work} locale={locale} />
       <ScrollServicesSection copy={dict.services} />
