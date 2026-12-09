@@ -1,39 +1,35 @@
-import Eyebrow from "@/components/ui/Eyebrow";
+import Section from "@/components/ui/Section";
+import SectionHeading from "@/components/ui/SectionHeading";
 import type { Dictionary } from "@/lib/i18n";
 
+/** Five-step timeline: horizontal on desktop, vertical (line on the start side) on smaller screens. */
 export default function ProcessSection({ copy }: { copy: Dictionary["process"] }) {
-  const steps = copy.steps;
-
   return (
-    <section
-      id="process"
-      aria-labelledby="process-heading"
-      className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-8 sm:py-24 lg:grid-cols-2"
-    >
-      <div className="lg:sticky lg:top-[calc(var(--nav-h)+3rem)] lg:self-start">
-        <Eyebrow>{copy.eyebrow}</Eyebrow>
-        <h2 id="process-heading" className="mt-4 text-3xl font-black uppercase leading-tight sm:text-5xl">
-          {copy.title}
-        </h2>
-        <p className="mt-5 max-w-md text-sm leading-7 text-black/70 sm:text-base">
-          {copy.intro}
-        </p>
-      </div>
+    <Section id="process" labelledBy="process-heading" tone="mist">
+      <SectionHeading id="process-heading" eyebrow={copy.eyebrow} title={copy.title} intro={copy.intro} />
 
-      <ol className="space-y-5">
-        {steps.map((step, index) => (
-          <li
-            key={step.title}
-            className="rounded-2xl border border-black/10 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:p-6"
-          >
-            <p className="text-xs font-bold tracking-[0.15em] text-accent-strong">
+      <ol className="relative mt-12 grid gap-8 sm:mt-16 lg:grid-cols-5 lg:gap-6">
+        {/* Connecting line: vertical through the step numbers on mobile, horizontal on desktop. */}
+        <span
+          aria-hidden="true"
+          className="absolute bottom-6 start-5 top-6 w-px bg-black/15 lg:inset-x-0 lg:bottom-auto lg:top-5 lg:h-px lg:w-auto"
+        />
+
+        {copy.steps.map((step, index) => (
+          <li key={step.title} className="relative flex gap-5 lg:flex-col lg:gap-0">
+            <span
+              aria-hidden="true"
+              className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-accent bg-mist font-display text-sm font-black text-accent-strong"
+            >
               {String(index + 1).padStart(2, "0")}
-            </p>
-            <h3 className="mt-2 text-xl font-black sm:text-2xl">{step.title}</h3>
-            <p className="mt-2 text-sm leading-6 text-black/70">{step.description}</p>
+            </span>
+            <div className="pt-1.5 lg:mt-6 lg:pt-0 lg:pe-4">
+              <h3 className="text-xl font-black sm:text-2xl">{step.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-black/65 sm:text-base sm:leading-7">{step.description}</p>
+            </div>
           </li>
         ))}
       </ol>
-    </section>
+    </Section>
   );
 }

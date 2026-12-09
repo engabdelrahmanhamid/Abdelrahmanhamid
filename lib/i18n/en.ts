@@ -82,32 +82,51 @@ export const en = {
   },
   services: {
     eyebrow: "Services",
+    // The highlight is shown in orange.
+    title: { before: "Everything you need to ", highlight: "launch and grow", after: " online." },
+    intro: "From a single landing page to a complete Salla or Zid store. Every project starts with a clear scope and a fixed quote.",
+    includedLabel: "What's included",
+    askCta: "Ask about this",
+    askAria: "Ask about {service} on WhatsApp (opens in a new tab)",
+    askMessage: "Hi Abdelrahman, I'm interested in your {service} service.",
+    help: { title: "Not sure which service you need?", text: "Tell me about your business and I'll suggest the right setup, with a clear quote.", cta: "Chat on WhatsApp" },
+    // `id` picks the icon and the highlighted card; keep the ids identical in en.ts and ar.ts.
     items: [
       {
+        id: "corporate",
         title: "Corporate Website Design",
         description: "Professional websites that present your company clearly and build trust with your audience.",
+        included: ["Custom design that reflects your brand", "Arabic and English pages", "Fast, mobile-friendly and SEO-ready"],
       },
       {
+        id: "stores",
         title: "Salla & Zid Store Setup",
-        description:
-          "Complete setup and customization for Salla and Zid stores, including layout, pages, payment, shipping, and launch preparation.",
+        description: "Complete setup and customization for Salla and Zid stores, including layout, pages, payment, shipping, and launch preparation.",
+        included: ["Theme customization and brand styling", "Store pages, categories and products", "Payment, shipping and launch checks"],
       },
       {
+        id: "uiux",
         title: "UI/UX Design",
-        description:
-          "Clean and user-friendly interfaces designed to improve the customer journey and make your product easier to use.",
+        description: "Clean and user-friendly interfaces designed to improve the customer journey and make your product easier to use.",
+        included: ["User journeys and wireframes", "Polished interface designs", "Clickable prototypes for review"],
       },
       {
+        id: "landing",
         title: "Landing Page Design",
         description: "High-converting landing pages for campaigns, offers, services, and product launches.",
+        included: ["Campaign-focused page structure", "Clear calls to action and WhatsApp", "Tracking for ads and conversions"],
       },
       {
+        id: "seo",
         title: "SEO & Analytics Setup",
         description: "Basic SEO structure, Google Analytics, tracking tools, and performance-ready setup.",
+        included: ["On-page SEO structure and metadata", "Google Analytics and Search Console", "Event and conversion tracking"],
       },
       {
+        id: "maintenance",
         title: "Website Maintenance",
         description: "Ongoing updates, improvements, and technical support to keep your website running smoothly.",
+        included: ["Content and product updates", "Bug fixes and technical support", "Monthly plan or on demand"],
       },
     ],
   },

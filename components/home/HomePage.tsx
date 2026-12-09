@@ -6,7 +6,7 @@ import FaqSection from "./FaqSection";
 import HeroSection from "./HeroSection";
 import LatestProjectsSection from "./LatestProjectsSection";
 import ProcessSection from "./ProcessSection";
-import ScrollServicesSection from "./ScrollServicesSection";
+import ServicesSection from "./ServicesSection";
 
 // Order: who → proof (logos, work) → what (services) → how (process) → about → objections (FAQ) → contact.
 export default function HomePage({ locale }: { locale: Locale }) {
@@ -17,7 +17,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
       <HeroSection dict={dict} locale={locale} />
       <ClientLogosSection copy={dict.clients} />
       <LatestProjectsSection copy={dict.work} locale={locale} />
-      <ScrollServicesSection copy={dict.services} />
+      <ServicesSection copy={dict.services} whatsappMessage={dict.contactLinks.whatsappMessage} />
       <ProcessSection copy={dict.process} />
       <AboutSection dict={dict} />
       {/* TestimonialSection stays hidden until real client quotes are available. */}

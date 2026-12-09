@@ -1,6 +1,6 @@
 # Design Plan: Website Redesign
 
-**Status:** approved. D1–D3 done (see results at the end).
+**Status:** approved. D1–D4 done (see results at the end).
 **Scope:** the visual design and page structure of `/` and `/ar`. The stack, the content model (`lib/i18n`, `worksData.ts`, `siteConfig.ts`), SEO and the WhatsApp-first contact flow all stay as they are.
 **Goal:** more client leads. The page should show quickly who you build for, prove it with real work, and keep WhatsApp one tap away.
 
@@ -371,3 +371,39 @@ Each phase gets its own branch off `main`, with before/after screenshots in both
   - lint, `tsc` and the build all pass
   - screenshots at 1440 px and 390 px in EN and AR
   - every filter tab gives the right count and `aria-pressed` state
+
+### D4: Services and Process (branch `design-d4`)
+
+- **Services** (`ServicesSection.tsx` replaces `ScrollServicesSection.tsx`):
+  - A static server component, so the IntersectionObserver JS is gone.
+  - Heading "Everything you need to **launch and grow** online." with a concrete intro.
+  - Grid: 3 columns on desktop, 2 on tablet, 1 on phones.
+  - Each card has an icon, the title, the description, 3 "what's included" bullets, and an "Ask about this" WhatsApp link that pre-fills "I'm interested in your {service} service."
+  - **Salla & Zid Store Setup** is the large dark card, spanning 2 columns.
+  - A "Not sure which service you need?" card with a WhatsApp button fills the last row.
+  - On phones the cards are compact: the icon sits beside the title, and the "What's included" label is screen-reader-only.
+- **Copy:**
+  - Each service now has an `id` (which picks its icon and the highlighted card) and an `included` list.
+  - New keys: `title` (with highlight), `intro`, `includedLabel`, `askCta`, `askAria`, `askMessage`, `help`.
+  - The bullets are drafts for owner review (EN + AR).
+- **Process:**
+  - Uses `Section` (mist) and `SectionHeading`.
+  - Desktop: a 5-step horizontal timeline with numbered orange circles on a connecting line.
+  - Mobile: a vertical timeline, with the line on the start side so it mirrors in Arabic.
+  - Replaces the sticky heading and stacked cards.
+- **Components:** `Card` gained a `mist` tone, and its mobile padding is now `p-5`.
+- **Heights:**
+
+| | Before | After |
+|---|---|---|
+| Services, desktop | 4 176 px | **1 900 px** |
+| Services, mobile | 3 250 px | **2 595 px** |
+| Process, desktop | 1 082 px | **766 px** |
+| Process, mobile | 1 391 px | **1 110 px** |
+| Whole page, desktop | 11 074 px | **8 471 px** |
+| Whole page, mobile | 10 276 px | **10 390 px** (the Work section grew in D3) |
+
+- **Checked:**
+  - lint, `tsc` and the build all pass
+  - screenshots at 1440, 820 and 390 px in EN and AR
+  - all 7 per-service WhatsApp links decode to the right message in both languages
