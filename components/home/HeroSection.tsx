@@ -74,7 +74,9 @@ export default function HeroSection({ dict, locale }: { dict: Dictionary; locale
             {copy.trust.map((item) => (
               <div key={item.label} className="flex flex-col-reverse">
                 <dt className="mt-1 text-xs leading-5 text-white/60 sm:text-sm">{item.label}</dt>
-                <dd className="font-display text-2xl font-black sm:text-3xl">
+                <dd
+                  className={`font-display font-black ${item.value.length > 5 ? "text-lg sm:text-2xl" : "text-2xl sm:text-3xl"}`}
+                >
                   {/* <bdi> keeps values like "30+" in the right order inside RTL text. */}
                   <bdi>{item.value}</bdi>
                 </dd>

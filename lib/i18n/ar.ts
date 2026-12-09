@@ -52,6 +52,7 @@ export const ar: Dictionary = {
     ],
   },
   clients: {
+    eyebrow: "شركاؤنا",
     title: "شركات وعلامات تجارية وثقت بي في أنحاء المملكة",
     logoAlt: "شعار {name}",
   },

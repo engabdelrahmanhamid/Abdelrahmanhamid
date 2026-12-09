@@ -1,7 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { thmanyahSerifDisplay } from "@/lib/fonts/display";
-import { plex } from "@/lib/fonts/text";
+import { alexandria } from "@/lib/fonts";
 import { localePath } from "@/lib/i18n";
 
 export const metadata: Metadata = {
@@ -12,7 +11,7 @@ export const metadata: Metadata = {
 // Rendered for any unmatched URL. Bilingual because it sits outside both language layouts.
 export default function GlobalNotFound() {
   return (
-    <html lang="en" className={`${thmanyahSerifDisplay.variable} ${plex.variable} h-full antialiased`}>
+    <html lang="en" className={`${alexandria.variable} h-full antialiased`}>
       <body>
         {/* Colours sit on this wrapper: the global `body` rule in globals.css overrides utility classes on <body>. */}
         <main className="flex min-h-screen flex-col items-center justify-center bg-black px-6 text-center text-white">

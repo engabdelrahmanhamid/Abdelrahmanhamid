@@ -51,6 +51,7 @@ export const en = {
     ],
   },
   clients: {
+    eyebrow: "Clients",
     title: "Trusted by businesses across Saudi Arabia",
     logoAlt: "{name} logo",
   },

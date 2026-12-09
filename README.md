@@ -48,7 +48,8 @@ Use logical Tailwind classes (`start-*`, `end-*`, `ms-*`, `pe-*`, `inset-x-*`) i
 | Structured data (JSON-LD) | `components/RootDocument.tsx` |
 | Share image (1200×630) | `lib/og.tsx` |
 | 404 page | `app/global-not-found.tsx` |
-| Colours, fonts, global styles | `app/globals.css`, `lib/fonts/` (display font + IBM Plex Sans Arabic text font) |
+| Colours, fonts, global styles | `app/globals.css`, `lib/fonts.ts` (Alexandria) |
+| Loading intro | `components/IntroScreen.tsx` + "Loading intro" in `app/globals.css` |
 
 ### Adding a project
 1. Add a screenshot to `public/works/` (JPEG, ~1440–1600 px wide, ≤ 250 KB).
@@ -65,7 +66,7 @@ components/ui/       Shared UI (ButtonLink, Eyebrow)
 lib/i18n/            Dictionaries (en, ar), locale config, metadata builder
 lib/siteConfig.ts    Personal details and contact links
 assets/fonts/        OTF fonts used only to render the share image (not served)
-public/              Images and WOFF2 fonts served to visitors
+public/              Images served to visitors
 docs/                Audit, roadmap and sprint notes
 ```
 
@@ -77,8 +78,8 @@ Tokens are defined in `app/globals.css` and used as Tailwind utilities.
 
 | Utility | Font | Use |
 |---|---|---|
-| `font-sans` (default) | IBM Plex Sans Arabic (`lib/fonts/text.ts`) | Body text and UI, both languages |
-| `font-display` | Thmanyah Serif Display, 700/900 (`lib/fonts/display.ts`) | Headings (`h1`–`h3` get it automatically), brand name, big numbers |
+| `font-sans` (default) | Alexandria, variable 100–900 (`lib/fonts.ts`) | Body text and UI, both languages |
+| `font-display` | Alexandria (same font, separate token) | Headings (`h1`–`h3` get it automatically), brand name, big numbers |
 
 **Colours**
 

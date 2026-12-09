@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import IntroScreen from "@/components/IntroScreen";
 import NavBar from "@/components/NavBar";
 import SiteFooter from "@/components/SiteFooter";
-import { thmanyahSerifDisplay } from "@/lib/fonts/display";
-import { plex } from "@/lib/fonts/text";
+import { alexandria } from "@/lib/fonts";
 import { getDictionary, localeDir, localePath, type Locale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -46,9 +46,12 @@ export default function RootDocument({ locale, children }: { locale: Locale; chi
       lang={locale}
       dir={localeDir[locale]}
       data-scroll-behavior="smooth"
-      className={`${thmanyahSerifDisplay.variable} ${plex.variable} h-full antialiased`}
+      // The intro script adds `data-intro-seen` before hydration.
+      suppressHydrationWarning
+      className={`${alexandria.variable} h-full antialiased`}
     >
       <body className="min-h-screen w-full bg-white text-black">
+        <IntroScreen brand={dict.nav.brand} locale={locale} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
