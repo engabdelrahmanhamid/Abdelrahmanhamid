@@ -58,8 +58,7 @@ export const ar: Dictionary = {
   work: {
     eyebrow: "أعمال مختارة",
     title: "أحدث المشاريع",
-    intro: "مجموعة من المواقع والمتاجر والتجارب الرقمية، بتصاميم نظيفة وتوجّه واضح وتفاعل سلس.",
-    backgroundText: "أعمال مختارة أعمال مختارة أعمال مختارة",
+    intro: "مواقع شركات ومتاجر على سلة وزد ومنصات SaaS لعملاء في مختلف أنحاء المملكة. المشاريع المنشورة تفتح في نافذة جديدة.",
     filterAria: "تصفية المشاريع حسب النوع",
     filters: {
       all: "الكل",
@@ -75,6 +74,9 @@ export const ar: Dictionary = {
       saas: "منصة SaaS",
       design: "تصميم موقع",
     },
+    moreTitle: "مشاريع أخرى",
+    visitSite: "زيارة الموقع",
+    previewOnly: "معاينة فقط",
     linkAria: "{title}، {category} (يفتح الموقع في نافذة جديدة)",
     imageAlt: "الصفحة الرئيسية لـ{title} – {category}",
   },

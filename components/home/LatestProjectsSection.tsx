@@ -1,215 +1,99 @@
 "use client";
 
 import Image from "next/image";
-import {
-  MotionConfig,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
-import { useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { useState, type ReactNode } from "react";
 import { FiArrowUpLeft, FiArrowUpRight } from "react-icons/fi";
-import Eyebrow from "@/components/ui/Eyebrow";
+import Section from "@/components/ui/Section";
+import SectionHeading from "@/components/ui/SectionHeading";
+import Tag from "@/components/ui/Tag";
 import { format, type Dictionary, type Locale } from "@/lib/i18n";
-import { works, workFilters, type Work, type WorkGroup, type WorkSize } from "./worksData";
-
-const mobileHeight: Record<WorkSize, string> = {
-  tall: "h-[250px]",
-  large: "h-[230px]",
-  wide: "h-[180px]",
-  medium: "h-[205px]",
-};
-
-const desktopHeight: Record<WorkSize, string> = {
-  tall: "h-[540px]",
-  large: "h-[440px]",
-  wide: "h-[330px]",
-  medium: "h-[380px]",
-};
+import { featuredWorks, otherWorks, workFilters, type FeaturedWork, type Work, type WorkGroup } from "./worksData";
 
 type WorkCopy = Dictionary["work"];
 
+const ease = [0.22, 1, 0.36, 1] as const;
+
+// Only show tabs that have projects in the "More projects" grid.
+const filters = workFilters.filter(
+  (value) => value === "all" || otherWorks.some((work) => work.group === value),
+);
+
 export default function LatestProjectsSection({ copy, locale }: { copy: WorkCopy; locale: Locale }) {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const reduceMotion = useReducedMotion();
   const [filter, setFilter] = useState<WorkGroup | "all">("all");
-
-  const visibleWorks = filter === "all" ? works : works.filter((work) => work.group === filter);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 70,
-    damping: 22,
-    mass: 0.45,
-  });
-
-  const titleY = useTransform(smoothProgress, [0, 0.35], [80, 0]);
-  const titleOpacity = useTransform(smoothProgress, [0, 0.25], [0, 1]);
-  const titleScale = useTransform(smoothProgress, [0, 0.45], [0.92, 1]);
-
-  const bgTextX = useTransform(smoothProgress, [0, 1], ["-8%", "8%"]);
-
-  const colOneY = useTransform(smoothProgress, [0, 1], [120, -160]);
-  const colTwoY = useTransform(smoothProgress, [0, 1], [-80, 180]);
-  const colThreeY = useTransform(smoothProgress, [0, 1], [160, -120]);
-
-  const mobileLeftX = useTransform(smoothProgress, [0, 1], ["-4%", "3%"]);
-  const mobileRightX = useTransform(smoothProgress, [0, 1], ["3%", "-4%"]);
-  const mobileY = useTransform(smoothProgress, [0, 1], [60, -80]);
-
-  // Scroll-linked motion values aren't covered by MotionConfig, so they're switched off explicitly.
-  const parallax = !reduceMotion;
-
-  const columns = [0, 1, 2].map((col) =>
-    visibleWorks.map((work, index) => ({ work, index })).filter(({ index }) => index % 3 === col),
-  );
-
-  const columnMotion = [colOneY, colTwoY, colThreeY];
+  const visibleWorks = filter === "all" ? otherWorks : otherWorks.filter((work) => work.group === filter);
+  const Arrow = locale === "ar" ? FiArrowUpLeft : FiArrowUpRight;
 
   return (
     <MotionConfig reducedMotion="user">
-      <section
-        ref={sectionRef}
-        id="work"
-        aria-labelledby="work-heading"
-        className="relative overflow-hidden bg-[#f8f8f8] py-20 sm:py-28"
-      >
-        <motion.p
-          aria-hidden="true"
-          style={parallax ? { x: bgTextX } : undefined}
-          className="pointer-events-none absolute start-0 top-24 hidden whitespace-nowrap text-[15vw] font-black uppercase leading-none tracking-[-0.08em] text-black/[0.025] lg:block"
-        >
-          {copy.backgroundText}
-        </motion.p>
+      <Section id="work" labelledBy="work-heading" tone="mist">
+        <SectionHeading id="work-heading" eyebrow={copy.eyebrow} title={copy.title} intro={copy.intro} />
 
-        <div className="relative z-10 mx-auto max-w-[1550px] px-4 sm:px-8">
-          <motion.div
-            style={parallax ? { y: titleY, opacity: titleOpacity, scale: titleScale } : undefined}
-            className="mb-8 flex flex-col gap-5 sm:mb-10 lg:flex-row lg:items-end lg:justify-between"
-          >
-            <div>
-              <Eyebrow className="mb-3">{copy.eyebrow}</Eyebrow>
+        {/* Featured projects */}
+        <ol className="mt-14 space-y-8 sm:mt-16 lg:space-y-10">
+          {featuredWorks.map((work, index) => (
+            <FeaturedCard key={work.image} work={work} index={index} copy={copy} locale={locale} Arrow={Arrow} />
+          ))}
+        </ol>
 
-              <h2
-                id="work-heading"
-                className="max-w-4xl text-[46px] font-black uppercase leading-[0.88] tracking-[-0.065em] text-black sm:text-7xl lg:text-[120px]"
-              >
-                {copy.title}
-              </h2>
+        {/* More projects */}
+        <div className="mt-20 sm:mt-24">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <h3 id="more-work-heading" className="text-3xl font-black sm:text-4xl">
+              {copy.moreTitle}
+            </h3>
+
+            <div role="group" aria-label={copy.filterAria} className="flex flex-wrap gap-2">
+              {filters.map((value) => {
+                const count =
+                  value === "all" ? otherWorks.length : otherWorks.filter((work) => work.group === value).length;
+                const active = filter === value;
+
+                return (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setFilter(value)}
+                    className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
+                      active
+                        ? "border-ink bg-ink text-white"
+                        : "border-line bg-white text-black/70 hover:border-black/40 hover:text-black"
+                    }`}
+                  >
+                    {copy.filters[value]}
+                    <span className={`ms-2 ${active ? "text-white/60" : "text-black/40"}`}>{count}</span>
+                  </button>
+                );
+              })}
             </div>
-
-            <p className="max-w-md text-sm leading-6 text-neutral-600 sm:text-base">
-              {copy.intro}
-            </p>
-          </motion.div>
-
-          {/* Filter tabs */}
-          <div
-            role="group"
-            aria-label={copy.filterAria}
-            className="mb-12 flex flex-wrap gap-2 sm:mb-20"
-          >
-            {workFilters.map((value) => {
-              const count = value === "all" ? works.length : works.filter((w) => w.group === value).length;
-              const active = filter === value;
-
-              return (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setFilter(value)}
-                  className={`rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] transition sm:text-sm ${
-                    active
-                      ? "border-black bg-black text-white"
-                      : "border-black/15 bg-white text-black/70 hover:border-black/40 hover:text-black"
-                  }`}
-                >
-                  {copy.filters[value]}
-                  <span className={`ms-2 ${active ? "text-white/60" : "text-black/40"}`}>{count}</span>
-                </button>
-              );
-            })}
           </div>
 
-          {/* Desktop parallax grid */}
-          <div key={`desktop-${filter}`} className="hidden grid-cols-3 gap-7 pb-48 lg:grid">
-            {columns.map((column, columnIndex) => (
-              <motion.div
-                key={columnIndex}
-                style={parallax ? { y: columnMotion[columnIndex] } : undefined}
-                className={columnIndex === 1 ? "pt-28" : columnIndex === 2 ? "pt-10" : ""}
-              >
-                {column.map(({ work, index }) => (
-                  <ProjectCard key={work.image} work={work} index={index} copy={copy} locale={locale} desktop />
-                ))}
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Tablet */}
-          <div key={`tablet-${filter}`} className="hidden columns-2 gap-6 sm:block lg:hidden">
-            {visibleWorks.map((work, index) => (
-              <motion.div
-                key={work.image}
-                initial={{ opacity: 0, y: 80, scale: 0.94 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{
-                  duration: 0.8,
-                  delay: (index % 4) * 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="mb-6 break-inside-avoid"
-              >
-                <ProjectCard work={work} index={index} copy={copy} locale={locale} />
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Mobile staggered gallery */}
-          <motion.div
-            key={`mobile-${filter}`}
-            style={parallax ? { y: mobileY } : undefined}
-            className="grid grid-cols-2 gap-3 sm:hidden"
-          >
-            {visibleWorks.map((work, index) => {
-              const isRight = index % 2 === 1;
-
-              return (
-                <motion.div
+          <motion.ul layout className="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-6 lg:grid-cols-4" aria-labelledby="more-work-heading">
+            <AnimatePresence mode="popLayout" initial={false}>
+              {visibleWorks.map((work) => (
+                <motion.li
                   key={work.image}
-                  style={parallax ? { x: isRight ? mobileRightX : mobileLeftX } : undefined}
-                  initial={{ opacity: 0, scale: 0.92, y: 60 }}
-                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{
-                    duration: 0.75,
-                    delay: (index % 4) * 0.08,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className={isRight ? "mt-12" : ""}
+                  layout
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.35, ease }}
                 >
-                  <MobileProjectCard work={work} index={index} copy={copy} locale={locale} />
-                </motion.div>
-              );
-            })}
-          </motion.div>
+                  <ProjectCard work={work} copy={copy} locale={locale} Arrow={Arrow} />
+                </motion.li>
+              ))}
+            </AnimatePresence>
+          </motion.ul>
         </div>
-      </section>
+      </Section>
     </MotionConfig>
   );
 }
 
-type CardProps = { work: Work; index: number; copy: WorkCopy; locale: Locale };
+type CardProps = { copy: WorkCopy; locale: Locale; Arrow: typeof FiArrowUpRight };
 
-function cardText({ work, copy, locale }: Omit<CardProps, "index">) {
+function cardText(work: Work, copy: WorkCopy, locale: Locale) {
   const title = work.title[locale];
   const category = copy.categories[work.category];
   return {
@@ -220,18 +104,101 @@ function cardText({ work, copy, locale }: Omit<CardProps, "index">) {
   };
 }
 
+/** Screenshot in a browser-style frame. */
+function Screenshot({ src, alt, sizes }: { src: string; alt: string; sizes: string }) {
+  return (
+    <div className="overflow-hidden rounded-xl bg-white ring-1 ring-line sm:rounded-2xl">
+      <div aria-hidden="true" className="flex h-4 items-center gap-1 border-b border-line bg-neutral-50 px-2 sm:h-6 sm:gap-1.5 sm:px-3">
+        <span className="h-1.5 w-1.5 rounded-full bg-black/15 sm:h-2 sm:w-2" />
+        <span className="h-1.5 w-1.5 rounded-full bg-black/15 sm:h-2 sm:w-2" />
+        <span className="h-1.5 w-1.5 rounded-full bg-black/15 sm:h-2 sm:w-2" />
+      </div>
+      <div className="relative aspect-[16/10] overflow-hidden">
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes={sizes}
+          className="object-cover object-top transition duration-500 ease-out group-hover:scale-[1.03]"
+        />
+      </div>
+    </div>
+  );
+}
+
+function FeaturedCard({ work, index, copy, locale, Arrow }: CardProps & { work: FeaturedWork; index: number }) {
+  const text = cardText(work, copy, locale);
+  // Alternate the image side on large screens for rhythm.
+  const imageLast = index % 2 === 1;
+
+  return (
+    <motion.li
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.6, ease }}
+      className="group grid items-center gap-6 rounded-3xl border border-line bg-white p-4 sm:p-6 lg:grid-cols-12 lg:gap-10"
+    >
+      <div className={`lg:col-span-6 ${imageLast ? "lg:order-last" : ""}`}>
+        <Screenshot src={work.image} alt={text.alt} sizes="(min-width: 1024px) 45vw, 92vw" />
+      </div>
+
+      <div className="px-2 pb-2 sm:px-0 sm:pb-0 lg:col-span-6 lg:pe-6">
+        <Tag tone="accent">{text.category}</Tag>
+        <h3 className="mt-4 text-3xl font-black sm:text-4xl">{text.title}</h3>
+        <p className="mt-4 text-base leading-7 text-black/65">{work.summary[locale]}</p>
+        {work.url && (
+          <a
+            href={work.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={text.linkAria}
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-ink px-5 py-2.5 text-sm font-semibold transition hover:bg-ink hover:text-white"
+          >
+            {copy.visitSite}
+            <Arrow aria-hidden="true" />
+          </a>
+        )}
+      </div>
+    </motion.li>
+  );
+}
+
+function ProjectCard({ work, copy, locale, Arrow }: CardProps & { work: Work }) {
+  const text = cardText(work, copy, locale);
+
+  const body = (
+    <>
+      <Screenshot src={work.image} alt={text.alt} sizes="(min-width: 1024px) 23vw, 46vw" />
+      <div className="mt-3 flex items-start justify-between gap-2 px-1 sm:mt-4">
+        <div className="min-w-0">
+          <h4 className="font-display text-base font-black sm:text-xl">{text.title}</h4>
+          <p className="mt-0.5 text-xs text-black/60 sm:text-sm">{text.category}</p>
+          {!work.url && <Tag size="sm" className="mt-2">{copy.previewOnly}</Tag>}
+        </div>
+        {work.url && (
+          <span
+            aria-hidden="true"
+            className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line bg-white transition group-hover:border-ink group-hover:bg-ink group-hover:text-white sm:h-9 sm:w-9"
+          >
+            <Arrow />
+          </span>
+        )}
+      </div>
+    </>
+  );
+
+  return (
+    <CardShell url={work.url} linkAria={text.linkAria}>
+      {body}
+    </CardShell>
+  );
+}
+
 /** Renders an external link when the project has a live URL, otherwise a plain block. */
-function CardShell({
-  url,
-  linkAria,
-  className,
-  children,
-}: {
-  url?: string;
-  linkAria: string;
-  className: string;
-  children: ReactNode;
-}) {
+function CardShell({ url, linkAria, children }: { url?: string; linkAria: string; children: ReactNode }) {
+  const className = "group block rounded-3xl";
+
   if (url) {
     return (
       <a href={url} target="_blank" rel="noopener noreferrer" aria-label={linkAria} className={className}>
@@ -241,98 +208,4 @@ function CardShell({
   }
 
   return <div className={className}>{children}</div>;
-}
-
-function ProjectCard({ work, index, copy, locale, desktop = false }: CardProps & { desktop?: boolean }) {
-  const text = cardText({ work, copy, locale });
-  const Arrow = locale === "ar" ? FiArrowUpLeft : FiArrowUpRight;
-
-  return (
-    <CardShell
-      url={work.url}
-      linkAria={text.linkAria}
-      className="group mb-7 block overflow-hidden rounded-[30px] bg-white shadow-[0_18px_55px_rgba(0,0,0,0.08)]"
-    >
-      <motion.div
-        whileHover={{ y: -12, scale: 0.985 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className={`relative overflow-hidden ${desktopHeight[work.size]}`}
-      >
-        <Image
-          src={work.image}
-          alt={text.alt}
-          fill
-          className="object-cover object-top transition duration-700 group-hover:scale-110 group-focus-visible:scale-110"
-          sizes={desktop ? "33vw" : "50vw"}
-        />
-
-        <div className="absolute inset-0 bg-black/0 transition duration-500 group-hover:bg-black/25 group-focus-visible:bg-black/25" />
-
-        <div className="absolute start-5 top-5 rounded-full bg-white/80 px-4 py-2 text-xs font-bold text-black backdrop-blur-md">
-          {String(index + 1).padStart(2, "0")}
-        </div>
-
-        <div className="absolute inset-x-5 bottom-5 flex translate-y-6 items-end justify-between gap-3 rounded-3xl bg-white/90 p-5 opacity-0 backdrop-blur-md transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-          <div>
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.24em] text-accent-strong">
-              {text.category}
-            </p>
-
-            <h3 className="text-2xl font-black uppercase leading-[0.95] tracking-[-0.045em] text-black">
-              {text.title}
-            </h3>
-          </div>
-
-          {work.url && (
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-black text-white">
-              <Arrow size={18} aria-hidden="true" />
-            </span>
-          )}
-        </div>
-      </motion.div>
-    </CardShell>
-  );
-}
-
-function MobileProjectCard({ work, index, copy, locale }: CardProps) {
-  const text = cardText({ work, copy, locale });
-  const Arrow = locale === "ar" ? FiArrowUpLeft : FiArrowUpRight;
-
-  return (
-    <CardShell
-      url={work.url}
-      linkAria={text.linkAria}
-      className="group block overflow-hidden rounded-2xl bg-white shadow-[0_14px_35px_rgba(0,0,0,0.1)]"
-    >
-      <motion.div whileTap={{ scale: 0.97 }} className={`relative overflow-hidden ${mobileHeight[work.size]}`}>
-        <Image
-          src={work.image}
-          alt={text.alt}
-          fill
-          className="object-cover object-top transition duration-700 group-active:scale-105"
-          sizes="50vw"
-        />
-
-        <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/35 via-45% to-transparent" />
-
-        <div className="absolute start-3 top-3 rounded-full bg-white/85 px-3 py-1 text-[10px] font-bold text-black backdrop-blur-md">
-          {String(index + 1).padStart(2, "0")}
-        </div>
-
-        {work.url && (
-          <span className="absolute end-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-white/85 text-black backdrop-blur-md">
-            <Arrow size={13} aria-hidden="true" />
-          </span>
-        )}
-
-        <div className="absolute inset-x-3 bottom-3">
-          <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-accent">{text.category}</p>
-
-          <h3 className="text-[16px] font-black uppercase leading-[0.9] tracking-[-0.04em] text-white">
-            {text.title}
-          </h3>
-        </div>
-      </motion.div>
-    </CardShell>
-  );
 }

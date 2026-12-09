@@ -1,6 +1,6 @@
 # Design Plan: Website Redesign
 
-**Status:** approved. D1 and D2 done (see results at the end).
+**Status:** approved. D1–D3 done (see results at the end).
 **Scope:** the visual design and page structure of `/` and `/ar`. The stack, the content model (`lib/i18n`, `worksData.ts`, `siteConfig.ts`), SEO and the WhatsApp-first contact flow all stay as they are.
 **Goal:** more client leads. The page should show quickly who you build for, prove it with real work, and keep WhatsApp one tap away.
 
@@ -340,3 +340,34 @@ Each phase gets its own branch off `main`, with before/after screenshots in both
 - **Checked:**
   - lint, `tsc` and the build all pass
   - screenshots at 1440, 820 and 390 px in EN and AR
+
+### D3: Work section (branch `design-d3`)
+
+- **Featured projects (3 large cards):** Bean to Roast (Salla), Rawaq Al-Hikma (company) and Altanfeethiah (Zid).
+  - I chose them so they don't repeat the three projects in the hero collage, and so they cover the three main offers.
+  - Each card has a browser-framed screenshot, a platform chip, the title, a one-line summary and a "Visit live site" button.
+  - The image side alternates on desktop; on mobile the cards stack.
+  - Summaries are drafts that describe only what each live site shows, and need the owner's review.
+- **"More projects" grid (the other 8):**
+  - The filter tabs stay, with counts; tabs with no projects are hidden.
+  - Columns: 4 on desktop (exactly 2 rows), 2 on tablet and mobile.
+  - Each card shows the full 16:10 screenshot (no cropping), the title, the platform, and either an arrow (live site, whole card is a link) or a "Preview only" chip (no live link).
+  - Filtering animates with framer-motion layout and respects reduced motion.
+- **Removed:**
+  - column parallax and the mobile x-drift
+  - the scroll-driven heading animation
+  - the `pb-48` gap
+  - the giant "SELECTED WORK" watermark (`backgroundText` keys deleted)
+  - the per-card size variants (`size` field removed from `worksData.ts`)
+- **Data:** `Work` now has an optional `featured: true` with a required bilingual `summary`, and `featuredWorks` / `otherWorks` are exported.
+- **Copy:**
+  - Concrete intro: "Company websites, Salla and Zid stores and SaaS products…".
+  - New keys: `moreTitle`, `visitSite`, `previewOnly` (EN + AR).
+- **Components:** the section uses `Section` (mist) and `SectionHeading`, and `Tag` gained a `size` prop.
+- **Height:**
+  - Desktop: 2 675 px → 2 690 px (same height, with much more information).
+  - Mobile: 2 040 px → 3 150 px, because of the featured summaries.
+- **Checked:**
+  - lint, `tsc` and the build all pass
+  - screenshots at 1440 px and 390 px in EN and AR
+  - every filter tab gives the right count and `aria-pressed` state

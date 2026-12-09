@@ -58,8 +58,7 @@ export const en = {
     eyebrow: "Selected Work",
     title: "Latest Projects",
     intro:
-      "A visual collection of websites, stores, and digital experiences built with clean layouts, strong direction, and smooth interaction.",
-    backgroundText: "Selected Work Selected Work Selected Work",
+      "Company websites, Salla and Zid stores and SaaS products for businesses across Saudi Arabia. Live projects open in a new tab.",
     filterAria: "Filter projects by type",
     filters: {
       all: "All",
@@ -75,6 +74,9 @@ export const en = {
       saas: "SaaS Platform",
       design: "Website Design",
     },
+    moreTitle: "More projects",
+    visitSite: "Visit live site",
+    previewOnly: "Preview only",
     linkAria: "{title}, {category} (opens live site in a new tab)",
     imageAlt: "{title} {category} homepage",
   },
