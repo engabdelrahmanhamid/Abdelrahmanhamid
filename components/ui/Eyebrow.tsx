@@ -14,7 +14,7 @@ export default function Eyebrow({ children, tone = "light", as: Tag = "p", id, c
   return (
     <Tag
       id={id}
-      className={`text-[11px] font-bold uppercase tracking-[0.3em] sm:text-xs ${
+      className={`font-sans text-[11px] font-bold uppercase tracking-[0.3em] sm:text-xs ${
         tone === "light" ? "text-accent-strong" : "text-accent-soft"
       } ${className}`}
     >

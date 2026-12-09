@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 
-type Variant = "solid" | "outline";
+type Variant = "solid" | "outline" | "accent";
 type Size = "sm" | "md";
 
 const base =
@@ -13,10 +13,12 @@ const variants: Record<Surface, Record<Variant, string>> = {
   dark: {
     solid: "bg-white text-black hover:bg-white/90",
     outline: "border border-white text-white hover:bg-white hover:text-black",
+    accent: "bg-accent text-black hover:bg-accent-soft",
   },
   light: {
     solid: "bg-black text-white hover:bg-black/85",
     outline: "border border-black text-black hover:bg-black hover:text-white",
+    accent: "bg-accent text-black hover:bg-accent-soft",
   },
 };
 

@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import NavBar from "@/components/NavBar";
-import { thmanyahSerifDisplay } from "@/lib/fonts";
+import { thmanyahSerifDisplay } from "@/lib/fonts/display";
+import { plex } from "@/lib/fonts/text";
 import { getDictionary, localeDir, localePath, type Locale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -44,7 +45,7 @@ export default function RootDocument({ locale, children }: { locale: Locale; chi
       lang={locale}
       dir={localeDir[locale]}
       data-scroll-behavior="smooth"
-      className={`${thmanyahSerifDisplay.variable} h-full antialiased`}
+      className={`${thmanyahSerifDisplay.variable} ${plex.variable} h-full antialiased`}
     >
       <body className="min-h-screen w-full bg-white text-black">
         <script

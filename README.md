@@ -47,7 +47,7 @@ Use logical Tailwind classes (`start-*`, `end-*`, `ms-*`, `pe-*`, `inset-x-*`) i
 | Structured data (JSON-LD) | `components/RootDocument.tsx` |
 | Share image (1200×630) | `lib/og.tsx` |
 | 404 page | `app/global-not-found.tsx` |
-| Colours, fonts, global styles | `app/globals.css`, `lib/fonts.ts` |
+| Colours, fonts, global styles | `app/globals.css`, `lib/fonts/` (display font + IBM Plex Sans Arabic text font) |
 
 ### Adding a project
 1. Add a screenshot to `public/works/` (JPEG, ~1440–1600 px wide, ≤ 250 KB).
@@ -68,16 +68,36 @@ public/              Images and WOFF2 fonts served to visitors
 docs/                Audit, roadmap and sprint notes
 ```
 
-## Design tokens
+## Design system
 
-Defined in `app/globals.css` and used as Tailwind utilities:
+Tokens are defined in `app/globals.css` and used as Tailwind utilities.
+
+**Fonts**
+
+| Utility | Font | Use |
+|---|---|---|
+| `font-sans` (default) | IBM Plex Sans Arabic (`lib/fonts/text.ts`) | Body text and UI, both languages |
+| `font-display` | Thmanyah Serif Display, 700/900 (`lib/fonts/display.ts`) | Headings (`h1`–`h3` get it automatically), brand name, big numbers |
+
+**Colours**
 
 | Token | Use |
 |---|---|
-| `accent` (`#ff6b00`) | Brand orange: large text and decoration |
-| `accent-strong` (`#c84800`) | Small orange text on light backgrounds (WCAG AA) |
+| `ink` (`#0a0a0a`) | Text, dark sections |
+| `mist` (`#f5f5f4`) | Alternate section background |
+| `line` (black 10%) | Borders and dividers |
+| `accent` (`#ff6b00`) | Brand orange: decoration, CTA buttons and bands (always with black text) |
+| `accent-strong` (`#c84800`) | Orange text on light backgrounds (WCAG AA) |
 | `accent-soft` (`#ff9a52`) | Small orange text on dark backgrounds |
-| `--nav-h` | Sticky navbar height, used for sticky offsets and anchor scrolling |
+
+**Type scale:** `text-display` (hero heading) and `text-heading` (section headings) are fluid sizes with their own line height and tracking.
+
+**Layout:** `--nav-h` is the fixed navbar height, used for sticky offsets, anchor scrolling and the hero's top padding.
+
+**Shared components** (`components/ui/`):
+- `Section`: container, gutters and vertical rhythm. Tones: `paper`, `mist`, `ink`, `accent`.
+- `SectionHeading` + `Highlight`: eyebrow, heading and intro, with an orange emphasis word.
+- `Card`, `Tag`, `ButtonLink` (variants `solid`, `outline`, `accent`) and `Eyebrow`.
 
 ## Deployment
 

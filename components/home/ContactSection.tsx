@@ -31,7 +31,7 @@ export default function ContactSection({ dict }: { dict: Dictionary }) {
 
       <footer className="border-t border-black/10 bg-white px-4 py-6 sm:px-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
-          <p className="text-xl font-black">{copy.footerBrand}</p>
+          <p className="font-display text-xl font-black">{copy.footerBrand}</p>
           <div className="flex items-center gap-4 text-black/70">
             <a href={mailto} aria-label={copy.aria.email} className="transition hover:text-black">
               <FaEnvelope size={16} aria-hidden="true" />

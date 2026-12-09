@@ -9,6 +9,7 @@ const sections = ["work", "services", "process", "about", "contact"] as const;
 
 export default function NavBar({ copy, locale }: { copy: Dictionary["nav"]; locale: Locale }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const home = localePath[locale];
   const otherLocale: Locale = locale === "en" ? "ar" : "en";
 
@@ -26,6 +27,16 @@ export default function NavBar({ copy, locale }: { copy: Dictionary["nav"]; loca
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
+  // Transparent over the hero, solid once the page scrolls.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const solid = scrolled || open;
+
   // Switching language changes the root layout, so a plain link (full page load) is used.
   const languageSwitch = (
     <a
@@ -40,9 +51,13 @@ export default function NavBar({ copy, locale }: { copy: Dictionary["nav"]; loca
   );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-black/95 text-white backdrop-blur">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b text-white transition-colors duration-300 ${
+        solid ? "border-white/10 bg-ink/90 backdrop-blur-md" : "border-transparent bg-transparent"
+      }`}
+    >
       <nav aria-label={copy.ariaLabel} className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
-        <Link href={home} className="text-xl font-black tracking-tight sm:text-2xl">
+        <Link href={home} className="font-display text-xl font-black tracking-tight sm:text-2xl">
           {copy.brand}
         </Link>
 
@@ -60,7 +75,7 @@ export default function NavBar({ copy, locale }: { copy: Dictionary["nav"]; loca
 
         <div className="hidden items-center gap-3 lg:flex">
           {languageSwitch}
-          <ButtonLink href="#contact" size="sm">
+          <ButtonLink href="#contact" size="sm" variant="accent">
             {copy.cta}
           </ButtonLink>
         </div>
@@ -81,7 +96,7 @@ export default function NavBar({ copy, locale }: { copy: Dictionary["nav"]; loca
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-white/10 bg-black px-4 py-4 lg:hidden">
+        <div id="mobile-menu" className="border-t border-white/10 px-4 py-4 lg:hidden">
           <div className="flex flex-col gap-3">
             {links.map((item) => (
               <Link
@@ -93,7 +108,7 @@ export default function NavBar({ copy, locale }: { copy: Dictionary["nav"]; loca
                 {item.label}
               </Link>
             ))}
-            <ButtonLink href="#contact" size="sm" className="mt-2 w-fit" onClick={() => setOpen(false)}>
+            <ButtonLink href="#contact" size="sm" variant="accent" className="mt-2 w-fit" onClick={() => setOpen(false)}>
               {copy.cta}
             </ButtonLink>
           </div>

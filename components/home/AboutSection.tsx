@@ -45,7 +45,7 @@ export default function AboutSection({ dict }: { dict: Dictionary }) {
               <div key={stat.label} className="flex flex-col-reverse justify-end rounded-2xl border border-black/10 p-4">
                 <dt className="mt-1 text-xs leading-5 text-black/65">{stat.label}</dt>
                 <dd
-                  className={`font-black tracking-[-0.03em] text-black ${
+                  className={`font-display font-black tracking-[-0.03em] text-black ${
                     stat.value.length > 5 ? "text-2xl sm:text-[1.65rem]" : "text-3xl sm:text-4xl"
                   }`}
                 >

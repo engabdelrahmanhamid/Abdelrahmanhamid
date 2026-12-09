@@ -9,7 +9,7 @@ export default function HeroSection({ dict }: { dict: Dictionary }) {
   const copy = dict.hero;
 
   return (
-    <section id="home" className="relative flex min-h-[72vh] items-center justify-center overflow-hidden bg-neutral-900">
+    <section id="home" className="relative flex min-h-[72vh] items-center justify-center overflow-hidden bg-neutral-900 pt-[var(--nav-h)]">
       <Image src="/bg.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
       <div className="absolute inset-0 bg-black/45" />
 
