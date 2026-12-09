@@ -43,6 +43,7 @@ Use logical Tailwind classes (`start-*`, `end-*`, `ms-*`, `pe-*`, `inset-x-*`) i
 | Portfolio projects (titles in both languages, category, image, live URL) | `components/home/worksData.ts` |
 | Client logos | `components/home/ClientLogosSection.tsx` |
 | Page section order | `components/home/HomePage.tsx` |
+| Footer (links, contact details, language switch) | `components/SiteFooter.tsx` |
 | SEO metadata and hreflang | `lib/i18n/metadata.ts` |
 | Structured data (JSON-LD) | `components/RootDocument.tsx` |
 | Share image (1200×630) | `lib/og.tsx` |

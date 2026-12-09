@@ -1,27 +1,43 @@
+import { FaWhatsapp } from "react-icons/fa";
+import ButtonLink from "@/components/ui/ButtonLink";
+import Section from "@/components/ui/Section";
+import SectionHeading from "@/components/ui/SectionHeading";
 import type { Dictionary } from "@/lib/i18n";
+import { whatsappLink } from "@/lib/siteConfig";
 
-export default function FaqSection({ copy }: { copy: Dictionary["faq"] }) {
+/** Two columns on desktop: heading + WhatsApp prompt (sticky), and the accordion. */
+export default function FaqSection({ copy, whatsappMessage }: { copy: Dictionary["faq"]; whatsappMessage: string }) {
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="mx-auto max-w-5xl px-4 py-14 sm:px-8 sm:py-20">
-      <h2 id="faq-heading" className="text-3xl font-black uppercase sm:text-5xl">
-        {copy.title}
-      </h2>
-      <div className="mt-8 divide-y divide-black/15 border-y border-black/15">
+    <Section id="faq" labelledBy="faq-heading" tone="mist" containerClassName="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+      <div className="lg:sticky lg:top-[calc(var(--nav-h)+2rem)] lg:self-start">
+        <SectionHeading id="faq-heading" eyebrow={copy.eyebrow} title={copy.title} intro={copy.intro} />
+        <ButtonLink
+          href={whatsappLink(whatsappMessage)}
+          external
+          surface="light"
+          className="mt-8"
+          icon={<FaWhatsapp size={18} aria-hidden="true" />}
+        >
+          {copy.cta}
+        </ButtonLink>
+      </div>
+
+      <div className="space-y-3">
         {copy.items.map(({ question, answer }) => (
-          <details key={question} className="group py-4">
-            <summary className="flex cursor-pointer list-none items-center [&::-webkit-details-marker]:hidden justify-between gap-4 text-sm font-semibold sm:text-base">
+          <details key={question} className="group rounded-2xl border border-line bg-white px-5 sm:px-6">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-base font-semibold [&::-webkit-details-marker]:hidden">
               {question}
               <span
                 aria-hidden="true"
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-black/20 text-lg transition group-open:rotate-45"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/10 text-lg text-accent-strong transition group-open:rotate-45 group-open:bg-accent group-open:text-ink"
               >
                 +
               </span>
             </summary>
-            <p className="mt-3 max-w-3xl text-sm leading-6 text-black/70">{answer}</p>
+            <p className="-mt-1 pb-5 text-sm leading-7 text-black/70 sm:text-base">{answer}</p>
           </details>
         ))}
       </div>
-    </section>
+    </Section>
   );
 }

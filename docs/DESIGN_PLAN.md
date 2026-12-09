@@ -1,6 +1,6 @@
 # Design Plan: Website Redesign
 
-**Status:** approved. D1–D4 done (see results at the end).
+**Status:** approved. D1–D5 done (see results at the end). D6 (QA) is next.
 **Scope:** the visual design and page structure of `/` and `/ar`. The stack, the content model (`lib/i18n`, `worksData.ts`, `siteConfig.ts`), SEO and the WhatsApp-first contact flow all stay as they are.
 **Goal:** more client leads. The page should show quickly who you build for, prove it with real work, and keep WhatsApp one tap away.
 
@@ -407,3 +407,46 @@ Each phase gets its own branch off `main`, with before/after screenshots in both
   - lint, `tsc` and the build all pass
   - screenshots at 1440, 820 and 390 px in EN and AR
   - all 7 per-service WhatsApp links decode to the right message in both languages
+
+### D5: About, FAQ, final CTA and footer (branch `design-d5`)
+
+- **About:**
+  - Two columns: eyebrow, greeting and a location line on the start side; bio, mission and CTAs on the end side.
+  - The 4 stats sit in a full-width row with a hairline divider, instead of 4 bordered boxes.
+  - The big AH-logo placeholder is gone.
+  - Setting `siteConfig.about.photo` shows the portrait under the heading; no other change is needed.
+- **FAQ:**
+  - Two columns on desktop: a sticky heading ("Questions clients often ask") with an intro and an "Ask on WhatsApp" button, beside the accordion.
+  - The questions are white cards on mist, with orange +/× toggles and larger answer text.
+- **Contact band (`#contact`):**
+  - Full-width orange section (`Section tone="accent"`) with a black display headline, "Have a project in mind? Let's talk.", plus a short line, WhatsApp (solid black) and email (outline) buttons, and a faint decorative ring.
+  - Replaces "Let's meet!" and the reused hero photo.
+  - The "usually replies within …" line was **left out**, because the owner hasn't confirmed a reply time.
+- **Footer** (`components/SiteFooter.tsx`):
+  - Rendered by `RootDocument` after `<main>`, so it is a real `contentinfo` landmark.
+  - Dark, 3 columns: brand + tagline; "Explore" links to every section including FAQ; contact details as visible text (formatted phone number in `<bdi dir="ltr">`, email, Instagram handle, and LinkedIn once set).
+  - Bottom row: copyright and the language switch, kept clear of the floating WhatsApp button.
+- **Copy:**
+  - New `faq.eyebrow`, `faq.intro`, `faq.cta`, and a new `footer` group.
+  - `contact.footerBrand`, `contact.copyright` and `contact.aria` moved into `footer`.
+  - Arabic drafts for review.
+- **`public/bg.jpg`** is now used only by the hidden `TestimonialSection`.
+- **Final heights:**
+
+| | Before the redesign | After D5 |
+|---|---|---|
+| Whole page, desktop | 11 074 px | **8 897 px** |
+| Whole page, mobile | 10 276 px | **11 558 px** |
+
+  - The page now has a full footer, two-column FAQ cards and the featured-project summaries.
+  - Most of the mobile length is the Work section and the service cards; a mobile-only trim of those is a candidate for D6.
+- **Measured** (mobile, no cache):
+  - English: 555 KB.
+  - Arabic: 628 KB, because the Arabic text-font files load on demand.
+  - CLS 0 on both.
+- **Checked:**
+  - lint, `tsc` and the build all pass
+  - screenshots at 1440 px and 390 px in EN and AR
+  - every nav/footer anchor (`home`, `work`, `services`, `process`, `about`, `faq`, `contact`) exists exactly once
+  - the footer sits outside `<main>`
+  - unknown URLs still return a styled 404

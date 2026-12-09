@@ -179,7 +179,10 @@ export const en = {
     secondaryCta: "See my work",
   },
   faq: {
-    title: "FAQ",
+    eyebrow: "FAQ",
+    title: "Questions clients often ask",
+    intro: "Can't find your answer here? Ask me directly on WhatsApp.",
+    cta: "Ask on WhatsApp",
     items: [
       {
         question: "How long does it take to launch my website?",
@@ -219,13 +222,20 @@ export const en = {
     ],
   },
   contact: {
-    title: "Let's meet!",
-    text: "Ready to build a premium website that reflects your brand and drives results? Let's start your next project.",
+    title: "Have a project in mind? Let's talk.",
+    text: "Tell me what you need on WhatsApp or by email, and I'll reply with clear next steps and a quote.",
     whatsappCta: "Chat on WhatsApp",
     emailCta: "Email Me",
-    footerBrand: "Abdelrahman.",
+  },
+  footer: {
+    brand: "Abdelrahman.",
+    tagline:
+      "Web designer and developer in Jeddah, building websites and Salla & Zid stores for businesses across Saudi Arabia.",
+    linksTitle: "Explore",
+    faqLink: "FAQ",
+    contactTitle: "Contact",
     copyright: "Copyright © {year} Abdelrahman Hamid. All rights reserved.",
-    aria: {
+    labels: {
       email: "Email",
       whatsapp: "WhatsApp",
       instagram: "Instagram",

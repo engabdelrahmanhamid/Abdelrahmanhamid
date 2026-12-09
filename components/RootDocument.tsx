@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import NavBar from "@/components/NavBar";
+import SiteFooter from "@/components/SiteFooter";
 import { thmanyahSerifDisplay } from "@/lib/fonts/display";
 import { plex } from "@/lib/fonts/text";
 import { getDictionary, localeDir, localePath, type Locale } from "@/lib/i18n";
@@ -60,6 +61,7 @@ export default function RootDocument({ locale, children }: { locale: Locale; chi
         </a>
         <NavBar copy={dict.nav} locale={locale} />
         {children}
+        <SiteFooter dict={dict} locale={locale} />
         <FloatingWhatsApp dict={dict} />
       </body>
     </html>

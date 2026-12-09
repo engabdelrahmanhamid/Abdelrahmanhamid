@@ -21,7 +21,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
       <ProcessSection copy={dict.process} />
       <AboutSection dict={dict} />
       {/* TestimonialSection stays hidden until real client quotes are available. */}
-      <FaqSection copy={dict.faq} />
+      <FaqSection copy={dict.faq} whatsappMessage={dict.contactLinks.whatsappMessage} />
       <ContactSection dict={dict} />
     </main>
   );
